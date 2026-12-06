@@ -1294,20 +1294,3 @@ if ("serviceWorker" in navigator) {
     Please verify departure times before travelling.
   </p>
 </div> 
-/* 18. MOBILE MAP RESIZE FIX */
-
-window.addEventListener("load", function () {
-  setTimeout(function () {
-    if (typeof gramRouteMap !== "undefined" && gramRouteMap) {
-      gramRouteMap.invalidateSize();
-    }
-  }, 500);
-});
-
-window.addEventListener("orientationchange", function () {
-  setTimeout(function () {
-    if (typeof gramRouteMap !== "undefined" && gramRouteMap) {
-      gramRouteMap.invalidateSize();
-    }
-  }, 500);
-}); 
