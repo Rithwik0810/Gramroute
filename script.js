@@ -890,3 +890,126 @@ if (document.readyState === "loading") {
   initialiseJourneyPlanner();
 }
 
+/* =========================================
+   14. GRAMROUTE INTERACTIVE MAP
+========================================= */
+
+function initialiseGramRouteMap() {
+  const mapElement = document.getElementById("gramRouteMap");
+  const locationSelect = document.getElementById("mapLocation");
+  const showButton = document.getElementById("showMapLocation");
+
+  if (!mapElement || !locationSelect || !showButton) {
+    console.log("GramRoute Map: Map section not found.");
+    return;
+  }
+
+  if (typeof L === "undefined") {
+    console.error("GramRoute Map: Leaflet library did not load.");
+    mapElement.textContent =
+      "Map could not load. Please check your internet connection.";
+    return;
+  }
+
+  // Prevent duplicate map initialisation.
+  if (mapElement.dataset.mapReady === "true") {
+    return;
+  }
+
+  const locations = {
+    kasumuru: {
+      name: "Kasumuru",
+      coordinates: [14.33163, 79.85301]
+    },
+
+    venkatachalam: {
+      name: "Venkatachalam",
+      coordinates: [14.32603, 79.92313]
+    },
+
+    nellore: {
+      name: "Nellore",
+      coordinates: [14.4500, 79.9900]
+    },
+
+    kavali: {
+      name: "Kavali",
+      coordinates: [14.9136, 79.9927]
+    }
+  };
+
+  const map = L.map("gramRouteMap");
+
+  L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }
+  ).addTo(map);
+
+  const markers = {};
+
+  Object.keys(locations).forEach(function (key) {
+    const location = locations[key];
+
+    const marker = L.marker(location.coordinates).addTo(map);
+
+    marker.bindPopup(
+      `<strong>${location.name}</strong><br>Approximate location`
+    );
+
+    markers[key] = marker;
+  });
+
+  const allCoordinates = Object.keys(locations).map(function (key) {
+    return locations[key].coordinates;
+  });
+
+  map.fitBounds(allCoordinates, {
+    padding: [35, 35]
+  });
+
+  function showSelectedLocation() {
+    const selected = locationSelect.value;
+    const location = locations[selected];
+
+    if (!location) {
+      return;
+    }
+
+    map.flyTo(location.coordinates, 14);
+
+    markers[selected].openPopup();
+  }
+
+  showButton.addEventListener("click", showSelectedLocation);
+
+  // Allow users to select a location by clicking its marker.
+  Object.keys(markers).forEach(function (key) {
+    markers[key].on("click", function () {
+      locationSelect.value = key;
+    });
+  });
+
+  mapElement.dataset.mapReady = "true";
+
+  // Help the map display correctly after the page layout loads.
+  setTimeout(function () {
+    map.invalidateSize();
+  }, 300);
+
+  console.log("GramRoute Map: Loaded successfully.");
+}
+
+/* Start the map after the page is ready. */
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiseGramRouteMap
+  );
+} else {
+  initialiseGramRouteMap();
+}
