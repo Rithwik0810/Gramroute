@@ -1249,3 +1249,26 @@ if (document.readyState === "loading") {
 } else {
   initialiseGramRouteMap();
 } 
+
+/* =========================================
+   15. GRAMROUTE PWA REGISTRATION
+========================================= */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .then(function (registration) {
+        console.log(
+          "GramRoute PWA is registered:",
+          registration.scope
+        );
+      })
+      .catch(function (error) {
+        console.error(
+          "GramRoute PWA registration failed:",
+          error
+        );
+      });
+  });
+}
