@@ -1,10 +1,23 @@
 const busTimes = [
+  
+const kasumuruToVenkatachalamTimes = [
   "05:00", "06:00", "07:00", "07:30", "08:00",
   "08:40", "09:00", "10:15", "10:45", "11:00",
   "11:45", "12:30", "13:15", "13:30", "14:00",
   "14:15", "15:00", "16:00", "16:30", "16:50",
   "17:45", "18:30", "19:00", "20:00", "20:50",
   "21:30", "21:45"
+];
+
+const venkatachalamToKasumuruEstimatedTimes = [
+  "05:25", "06:25", "07:25", "07:55", "08:25",
+  "09:05", "09:25", "10:40", "11:10", "11:25",
+  "12:10", "12:55", "13:40", "13:55", "14:25",
+  "14:40", "15:25", "16:25", "16:55", "17:15",
+  "18:10", "18:55", "19:25", "20:25", "21:15",
+  "21:55", "22:10"
+];
+
 ];
 
 // These are the translations used by the page.
@@ -198,7 +211,29 @@ function createTimeGroup(title, times) {
   return group;
 }
 
-function renderReverseDirectionTimes() {
+function renderTimeGroups(times) {
+  const morning = times.filter(time => Number(time.slice(0, 2)) < 12);
+
+  const afternoon = times.filter(time => {
+    const hour = Number(time.slice(0, 2));
+    return hour >= 12 && hour < 17;
+  });
+
+  const evening = times.filter(time => Number(time.slice(0, 2)) >= 17);
+
+  const container = document.createElement("div");
+  container.className = "time-groups";
+
+  container.append(
+    createTimeGroup(translate("morning"), morning),
+    createTimeGroup(translate("afternoon"), afternoon),
+    createTimeGroup(translate("evening"), evening)
+  );
+
+  return container;
+}
+
+function renderVenkatachalamTimes() {
   const content = document.getElementById("scheduleContent");
   content.replaceChildren();
   content.className = "";
@@ -211,34 +246,39 @@ function renderReverseDirectionTimes() {
   icon.textContent = "ℹ️";
 
   const message = document.createElement("div");
-
   const heading = document.createElement("h3");
-  heading.textContent = translate("reverseDirection");
+  heading.textContent = "Kasumuru → Venkatachalam";
 
   const paragraph = document.createElement("p");
-  paragraph.textContent = translate("referenceNotice");
+  paragraph.textContent =
+    "27 timetable entries supplied for Kasumuru departures. Please confirm current timings with APSRTC before travelling.";
 
   message.append(heading, paragraph);
   notice.append(icon, message);
 
-  const timesContainer = document.createElement("div");
-  timesContainer.className = "time-groups";
+  const returnHeading = document.createElement("h3");
+  returnHeading.textContent =
+    "Venkatachalam → Kasumuru (estimated times)";
+  returnHeading.style.margin = "20px 0 10px";
 
-  const morning = busTimes.filter((time) => Number(time.slice(0, 2)) < 12);
-  const afternoon = busTimes.filter((time) => {
-    const hour = Number(time.slice(0, 2));
-    return hour >= 12 && hour < 17;
-  });
-  const evening = busTimes.filter((time) => Number(time.slice(0, 2)) >= 17);
+  const returnNotice = document.createElement("p");
+  returnNotice.textContent =
+    "These times are estimates based on an approximate 25–30 minute journey from Nellore. They are not confirmed departure times.";
 
-  timesContainer.append(
-    createTimeGroup(translate("morning"), morning),
-    createTimeGroup(translate("afternoon"), afternoon),
-    createTimeGroup(translate("evening"), evening)
+  const returnGroups = renderTimeGroups(
+    venkatachalamToKasumuruEstimatedTimes
   );
 
-  content.append(notice, timesContainer);
+  content.append(
+    notice,
+    renderTimeGroups(kasumuruToVenkatachalamTimes),
+    returnHeading,
+    returnNotice,
+    returnGroups
+  );
 }
+
+
 
 function renderUnverifiedMessage(textKey) {
   const content = document.getElementById("scheduleContent");
@@ -260,43 +300,13 @@ function renderUnverifiedMessage(textKey) {
   message.append(heading, paragraph);
   content.append(icon, message);
 }
-
-function updateRoute() {
-  const destination = destinationSelect.value;
-  const details = getRouteDetails(destination);
-
-  document.getElementById("routeTitle").textContent =
-    translate(details.titleKey);
-
-  document.getElementById("routeDescription").textContent =
-    translate("collectingDescription");
-
-  document.getElementById("destinationValue").textContent = destination;
-
-  document.getElementById("serviceValue").textContent = "APSRTC";
-
-  document.getElementById("scheduleTitle").textContent =
-    translate(details.scheduleKey);
-
-  document.getElementById("timetableValue").textContent =
-    translate("notVerified");
-
-  const status = document.getElementById("statusPill");
-  status.textContent = translate("notVerified");
-  status.className = "status-pill pending";
-
-  if (destination === "Nellore") {
-  renderReverseDirectionTimes();
-} else if (destination === "Venkatachalam") {
-
-function updateLanguage() {
-  currentLanguage = languageSelect.value;
-  document.documentElement.lang = currentLanguage;
-
-  renderStaticTranslations();
-  updateRoute();
+if (destination === "Venkatachalam") {
+  renderVenkatachalamTimes();
+} else if (destination === "Nellore") {
+  renderUnverifiedMessage("nelloreText");
+} else {
+  renderUnverifiedMessage("kavaliText");
 }
-
 destinationSelect.addEventListener("change", updateRoute);
 languageSelect.addEventListener("change", updateLanguage);
 
