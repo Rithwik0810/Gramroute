@@ -1,0 +1,416 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #101a35;
+  --blue: #2563eb;
+  --cyan: #38bdf8;
+  --white: #ffffff;
+  --muted: #9caac5;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #17223b;
+}
+
+.topbar {
+  background: var(--navy);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+}
+
+.brand {
+  text-decoration: none;
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.brand span span {
+  color: var(--cyan);
+}
+
+.brand-icon {
+  font-size: 27px;
+}
+
+.topbar select {
+  background: #263654;
+  color: white;
+  border: 1px solid #455574;
+  padding: 10px;
+  border-radius: 9px;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 90% 10%, #2854a0 0, transparent 35%),
+    linear-gradient(135deg, #101a35, #162e59);
+  color: white;
+  padding: 45px 7% 70px;
+  border-radius: 0 0 28px 28px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: var(--cyan);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.12;
+  margin: 17px 0;
+}
+
+.hero > p {
+  color: #c0cce0;
+  line-height: 1.6;
+}
+
+.route-card {
+  background: white;
+  color: #17223b;
+  max-width: 600px;
+  margin-top: 32px;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px #00000025;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.location small {
+  display: block;
+  font-size: 10px;
+  color: #8591a5;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.location strong {
+  font-size: 18px;
+}
+
+.location-dot {
+  width: 13px;
+  height: 13px;
+  background: #2563eb;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.destination {
+  background: #16a36a;
+}
+
+.route-line {
+  margin: 10px 0 10px 4px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #9ba8bd;
+  font-size: 10px;
+}
+
+.route-line .line {
+  border-left: 2px dashed #b8c4d8;
+  height: 15px;
+  margin-left: 4px;
+}
+
+.bus-type {
+  margin-top: 20px;
+  padding: 11px;
+  border-radius: 9px;
+  background: #eff5ff;
+  color: #2453a1;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+main {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 20px 30px;
+}
+
+.fare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin: 25px 0;
+}
+
+.fare-card {
+  background: white;
+  border-radius: 14px;
+  padding: 17px 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px #1b34550b;
+}
+
+.fare-card span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.fare-card small {
+  display: block;
+  color: #7a879d;
+  font-size: 11px;
+}
+
+.fare-card strong {
+  display: block;
+  font-size: 21px;
+  color: #2453a1;
+  margin-top: 7px;
+}
+
+.schedule-section {
+  background: white;
+  padding: 24px;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px #1b34550b;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 22px;
+  margin-top: 7px;
+}
+
+.count {
+  background: #eaf2ff;
+  color: #2453a1;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#search {
+  width: 100%;
+  border: 1px solid #dce3ef;
+  background: #f8faff;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 22px;
+}
+
+#search:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #2563eb20;
+}
+
+.time-heading {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 17px 0 11px;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.bus-time {
+  padding: 13px 5px;
+  text-align: center;
+  background: #edf4ff;
+  color: #2453a1;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.bus-time:hover {
+  background: #dceaff;
+  transform: translateY(-3px);
+}
+
+.empty-message {
+  color: #a33;
+  padding: 15px 0;
+}
+
+.verification-card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fff8e9;
+  border: 1px solid #f2dfb9;
+  display: flex;
+  gap: 14px;
+}
+
+.verification-icon {
+  font-size: 24px;
+}
+
+.verification-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.status {
+  display: inline-block;
+  background: #ffedc5;
+  color: #80510a;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.verification-card p {
+  color: #6e5a39;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.last-checked {
+  margin-top: 9px;
+}
+
+.official-button {
+  display: block;
+  margin-top: 20px;
+  padding: 16px;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(100deg, #2563eb, #1687d9);
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: 0 6px 15px #2563eb30;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.official-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #2563eb40;
+}
+
+.official-button:active {
+  transform: scale(0.97);
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #7c879b;
+  margin: 18px 8px;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 27px 15px;
+}
+
+footer p {
+  color: #b4c2d9;
+  font-size: 13px;
+  margin: 8px;
+}
+
+footer span {
+  color: #8da1c0;
+  font-size: 11px;
+}
+
+@media (max-width: 550px) {
+  .topbar {
+    padding: 16px 5%;
+  }
+
+  .hero {
+    padding: 35px 6% 55px;
+  }
+
+  .fare-grid {
+    gap: 7px;
+  }
+
+  .fare-card {
+    padding: 14px 5px;
+  }
+
+  .fare-card strong {
+    font-size: 18px;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .schedule-section {
+    padding: 17px;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .official-button {
+    animation: appear 0.7s ease-out both;
+  }
+
+  .route-card {
+    animation: slideUp 0.7s ease-out both;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
