@@ -1273,24 +1273,24 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-/* 16. ONLINE / OFFLINE STATUS */
+<!-- ONLINE / OFFLINE STATUS -->
+<div id="connectionStatus" class="connection-status">
+  <span class="connection-dot"></span>
+  <span id="connectionStatusText">Checking connection...</span>
+</div>
 
+<!-- LAST UPDATED -->
+<div class="last-updated">
+  <span>Timetable information:</span>
+  <strong id="lastUpdatedText">Update date not recorded</strong>
+</div>
 
-/* 17. TIMETABLE LAST UPDATED DATE */
-
-function initialiseLastUpdated() {
-  const element = document.getElementById("lastUpdatedText");
-
-  if (!element) return;
-
-  // Replace this date when you actually verify and update timetable data.
-  const lastUpdatedDate = "Not yet verified";
-
-  element.textContent = lastUpdatedDate;
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initialiseLastUpdated);
-} else {
-  initialiseLastUpdated();
-} 
+<!-- TIMETABLE RELIABILITY NOTICE -->
+<div class="timetable-notice">
+  <strong>Important travel information</strong>
+  <p>
+    Timetable entries may change. Some return journey times are estimates
+    and have not been independently confirmed by APSRTC.
+    Please verify departure times before travelling.
+  </p>
+</div> 
