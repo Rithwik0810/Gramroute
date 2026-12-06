@@ -911,3 +911,33 @@ if (document.readyState === "loading") {
   initialiseJourneyPlanner();
 }
 
+.journey-option {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dce5f1;
+  border-radius: 12px;
+}
+
+.journey-option h3 {
+  margin-bottom: 8px;
+  color: #102b50;
+  font-size: 18px;
+}
+
+.journey-status {
+  display: inline-block;
+  margin: 8px 0;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #fff7e8;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.journey-time-list {
+  margin-top: 10px;
+  color: #334155;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
