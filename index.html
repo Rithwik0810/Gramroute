@@ -49,7 +49,20 @@
       </select>
     </label>
   </header>
-
+<!-- ONLINE / OFFLINE STATUS -->
+<div
+  id="connectionStatus"
+  class="connection-status is-checking"
+  role="status"
+  aria-live="polite"
+>
+  <span class="connection-dot" aria-hidden="true"></span>
+  <span id="connectionStatusText">Checking connection...</span>
+</div> 
+  <div class="last-updated">
+  <span>Timetable information:</span>
+  <strong id="lastUpdatedText">Update date not recorded</strong>
+</div> 
   <main>
     <section class="hero">
       <div class="hero-content">
