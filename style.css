@@ -1113,3 +1113,25 @@ a:focus-visible {
 .last-updated strong {
   color: #334155;
 } 
+
+/* TIMETABLE RELIABILITY NOTICE */
+
+.timetable-notice {
+  background: #fff7e8;
+  border-left: 4px solid #d97706;
+  color: #78350f;
+  padding: 14px 16px;
+  margin: 12px 0 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.timetable-notice strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.timetable-notice p {
+  margin: 0;
+} 
