@@ -1305,3 +1305,20 @@ if (document.readyState === "loading") {
 } else {
   initialiseConnectionStatus();
 } 
+// LAST UPDATED INFORMATION
+function initialiseLastUpdated() {
+  const element = document.getElementById("lastUpdatedText");
+
+  if (!element) return;
+
+  element.textContent = "Not yet verified";
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiseLastUpdated
+  );
+} else {
+  initialiseLastUpdated();
+} 
