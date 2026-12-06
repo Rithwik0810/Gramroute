@@ -1272,3 +1272,25 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+
+/* 16. ONLINE / OFFLINE STATUS */
+
+
+/* 17. TIMETABLE LAST UPDATED DATE */
+
+function initialiseLastUpdated() {
+  const element = document.getElementById("lastUpdatedText");
+
+  if (!element) return;
+
+  // Replace this date when you actually verify and update timetable data.
+  const lastUpdatedDate = "Not yet verified";
+
+  element.textContent = lastUpdatedDate;
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiseLastUpdated);
+} else {
+  initialiseLastUpdated();
+} 
