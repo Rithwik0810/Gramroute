@@ -1098,3 +1098,18 @@ a:focus-visible {
     padding: 14px;
   }
 } 
+/* LAST UPDATED INFORMATION */
+
+.last-updated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin: 8px 0 16px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.last-updated strong {
+  color: #334155;
+} 
