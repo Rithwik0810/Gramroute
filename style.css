@@ -765,3 +765,161 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ==================================
+   GRAMROUTE JOURNEY PLANNER
+================================== */
+
+.journey-planner {
+  margin-top: 32px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #dce5f1;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(16, 43, 80, 0.06);
+}
+
+.planner-heading {
+  margin-bottom: 22px;
+}
+
+.planner-heading h2 {
+  margin: 6px 0 8px;
+  color: #102b50;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.planner-heading > p:last-child {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.dark-eyebrow {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.planner-fields {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: end;
+  gap: 14px;
+}
+
+.planner-fields .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planner-fields label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.planner-fields select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  color: #102b50;
+  background: #f8fafc;
+  border: 1px solid #d7e0ec;
+  border-radius: 12px;
+  font: inherit;
+  outline: none;
+}
+
+.planner-fields select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.swap-button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d7e0ec;
+  border-radius: 12px;
+  background: #eaf2ff;
+  color: #2563eb;
+  font-size: 25px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.swap-button:hover {
+  background: #dbeafe;
+  transform: rotate(180deg);
+}
+
+.find-journey-button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #102b50, #2563eb);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.find-journey-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+}
+
+.journey-results {
+  margin-top: 20px;
+  padding: 18px;
+  min-height: 55px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.journey-results p {
+  margin: 0;
+}
+
+.planner-disclaimer {
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .journey-planner {
+    padding: 20px 16px;
+  }
+
+  .planner-heading h2 {
+    font-size: 21px;
+  }
+
+  .planner-fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .swap-button {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .swap-button:hover {
+    transform: rotate(270deg);
+  }
+}
