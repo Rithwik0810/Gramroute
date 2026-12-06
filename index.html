@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a35">
+  <title>GramRoute | Kasumuru Bus Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">🚌</span>
+      <span>Gram<span>Route</span></span>
+    </a>
+
+    <select id="language" aria-label="Choose language">
+      <option value="en">English</option>
+      <option value="te">తెలుగు</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow" id="pilot">YOUR VILLAGE TRANSPORT GUIDE</span>
+      <h1 id="heroTitle">Your journey<br>starts here.</h1>
+      <p id="heroText">Find bus timings between Nellore and Kasumuru.</p>
+
+      <div class="route-card">
+        <div class="location">
+          <span class="location-dot"></span>
+          <div>
+            <small id="fromLabel">FROM</small>
+            <strong id="fromName">Nellore</strong>
+          </div>
+        </div>
+
+        <div class="route-line">
+          <span>●</span>
+          <span class="line"></span>
+          <span>●</span>
+        </div>
+
+        <div class="location">
+          <span class="location-dot destination"></span>
+          <div>
+            <small id="toLabel">TO</small>
+            <strong id="toName">Kasumuru Darga</strong>
+          </div>
+        </div>
+
+        <div class="bus-type" id="busType">
+          APSRTC · Pallevelugu
+        </div>
+      </div>
+    </section>
+
+    <section class="fare-grid">
+      <div class="fare-card">
+        <span>👤</span>
+        <small id="adultLabel">Adult fare</small>
+        <strong>₹9</strong>
+      </div>
+
+      <div class="fare-card">
+        <span>🧒</span>
+        <small id="childLabel">Child fare</small>
+        <strong>₹6</strong>
+      </div>
+
+      <div class="fare-card">
+        <span>📍</span>
+        <small id="distanceLabel">Listed distance</small>
+        <strong>25 km</strong>
+      </div>
+    </section>
+
+    <section class="schedule-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" id="timetableLabel">BUS INFORMATION</span>
+          <h2 id="scheduleTitle">Daily bus timings</h2>
+        </div>
+        <span class="count" id="totalCount">27 buses</span>
+      </div>
+
+      <input
+        type="search"
+        id="search"
+        placeholder="Search a time, e.g. 08:00"
+        aria-label="Search bus timings"
+      >
+
+      <div class="time-heading" id="morningTitle">🌅 Morning</div>
+      <div class="time-grid" id="morningList"></div>
+
+      <div class="time-heading" id="afternoonTitle">☀️ Afternoon</div>
+      <div class="time-grid" id="afternoonList"></div>
+
+      <div class="time-heading" id="eveningTitle">🌙 Evening</div>
+      <div class="time-grid" id="eveningList"></div>
+
+      <p id="emptyMessage" class="empty-message" hidden>
+        No matching bus timings found.
+      </p>
+    </section>
+
+    <section class="verification-card">
+      <div class="verification-icon">ℹ️</div>
+      <div>
+        <h3 id="verificationTitle">Timetable verification</h3>
+        <span class="status" id="verificationStatus">
+          Awaiting fresh verification
+        </span>
+        <p id="verificationText">
+          These timings were entered from the APSRTC timetable
+          information supplied for this project. They have not
+          yet been freshly checked against the current schedule.
+          Actual services may change.
+        </p>
+        <p class="last-checked">
+          <span id="checkedLabel">Last checked:</span>
+          <strong id="checkedDate">Not yet verified</strong>
+        </p>
+      </div>
+    </section>
+
+    <a
+      class="official-button"
+      href="https://www.apsrtc.ap.gov.in/P_Nellore.php"
+      target="_blank"
+      rel="noopener noreferrer"
+      id="officialLink"
+    >
+      Check official APSRTC timetable ↗
+    </a>
+
+    <p class="disclaimer" id="disclaimer">
+      GramRoute is an independent student project and is not
+      affiliated with APSRTC. This page does not provide live
+      bus tracking or guarantee bus availability.
+    </p>
+  </main>
+
+  <footer>
+    <strong>GramRoute 🚌</strong>
+    <p id="footerText">Connecting villages through technology.</p>
+    <span>Made for Kasumuru, Andhra Pradesh</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
