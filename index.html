@@ -7,6 +7,12 @@
   <meta name="description" content="GramRoute - A student-built village bus information guide for Kasumuru.">
   <title>GramRoute | Kasumuru Bus Guide</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Leaflet Map CSS -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  crossorigin=""
+/>
 </head>
 <body>
   <header class="topbar">
@@ -228,6 +234,56 @@
       </section>
       <!-- END JOURNEY PLANNER -->
 
+      <!-- =========================================
+     GRAMROUTE INTERACTIVE MAP
+========================================= -->
+
+<section class="map-section" id="routeMap">
+
+  <div class="map-heading">
+    <span class="section-tag">EXPLORE LOCATIONS</span>
+
+    <h2>Explore the Route Map</h2>
+
+    <p>
+      Find Kasumuru and nearby towns on the map.
+      Select a location to explore it.
+    </p>
+  </div>
+
+  <div class="map-controls">
+
+    <label for="mapLocation">
+      Choose a location
+    </label>
+
+    <select id="mapLocation">
+      <option value="kasumuru">Kasumuru</option>
+      <option value="venkatachalam">Venkatachalam</option>
+      <option value="nellore">Nellore</option>
+      <option value="kavali">Kavali</option>
+    </select>
+
+    <button type="button" id="showMapLocation">
+      Show Location
+    </button>
+
+  </div>
+
+  <div
+    id="gramRouteMap"
+    role="region"
+    aria-label="Interactive map showing Kasumuru, Venkatachalam, Nellore and Kavali"
+  ></div>
+
+  <p class="map-disclaimer">
+    Map markers show approximate town and village locations.
+    They do not indicate live buses, confirmed bus stops,
+    or exact bus routes.
+  </p>
+
+</section>
+      
       <section class="fare-section">
         <h3 data-i18n="fareHeading">Fare information</h3>
 
@@ -268,6 +324,11 @@
     </p>
   </main>
 
-  <script src="script.js"></script>
+  <script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  crossorigin=""
+></script>
+
+<script src="script.js"></script>
 </body>
 </html>
