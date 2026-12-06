@@ -765,51 +765,22 @@ if (document.readyState === "loading") {
 
 }
 
-.journey-option {
-  padding: 18px;
-  background: #ffffff;
-  border: 1px solid #dce5f1;
-  border-radius: 12px;
-}
-
-.journey-option h3 {
-  margin-bottom: 8px;
-  color: #102b50;
-  font-size: 18px;
-}
-
-.journey-status {
-  display: inline-block;
-  margin: 8px 0;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: #fff7e8;
-  color: #92400e;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.journey-time-list {
-  margin-top: 10px;
-  color: #334155;
-  line-height: 1.9;
-  overflow-wrap: anywhere;
-} 
 
 /* =========================================
    13. GRAMROUTE JOURNEY PLANNER
 ========================================= */
 
 function initialiseJourneyPlanner() {
-  const origin = document.getElementById("plannerOrigin");
-  const destination = document.getElementById("plannerDestination");
-  const findButton = document.getElementById("findJourney");
-  const swapButton = document.getElementById("swapLocations");
-  const results = document.getElementById("journeyResults");
+  const origin = getElement("plannerOrigin");
+  const destination = getElement("plannerDestination");
+  const findButton = getElement("findJourney");
+  const swapButton = getElement("swapLocations");
+  const results = getElement("journeyResults");
 
-  // Check that the planner HTML exists.
   if (!origin || !destination || !findButton || !swapButton || !results) {
-    console.error("GramRoute Planner: One or more planner HTML elements are missing.");
+    console.error(
+      "GramRoute Planner: One or more planner HTML elements are missing."
+    );
     return;
   }
 
@@ -833,7 +804,7 @@ function initialiseJourneyPlanner() {
     }
   };
 
-  function showMessage(message) {
+  function showPlannerMessage(message) {
     results.replaceChildren();
 
     const paragraph = document.createElement("p");
@@ -847,22 +818,22 @@ function initialiseJourneyPlanner() {
     const to = destination.value;
 
     if (from === to) {
-      showMessage("Please choose two different locations.");
+      showPlannerMessage("Please choose two different locations.");
       return;
     }
 
     const route = routes[`${from}|${to}`];
 
     if (!route) {
-      showMessage(
-        `No verified route information is currently available for ${from} to ${to}.`
+      showPlannerMessage(
+        `No timetable information is currently available for ${from} to ${to}.`
       );
       return;
     }
 
     results.replaceChildren();
 
-    const card = document.createElement("div");
+    const card = document.createElement("article");
     card.className = "journey-option";
 
     const heading = document.createElement("h3");
@@ -876,68 +847,45 @@ function initialiseJourneyPlanner() {
     note.textContent = route.note;
 
     const timeHeading = document.createElement("p");
-    timeHeading.style.marginTop = "12px";
-    timeHeading.style.fontWeight = "700";
+    timeHeading.className = "journey-time-heading";
     timeHeading.textContent = "Available timetable references:";
 
     const timeList = document.createElement("p");
     timeList.className = "journey-time-list";
-    timeList.textContent = route.times.join("  •  ");
+    timeList.textContent = route.times.map(formatBusTime).join("  •  ");
 
     card.append(heading, status, note, timeHeading, timeList);
     results.appendChild(card);
   }
 
   function swapLocations() {
-    const oldOrigin = origin.value;
+    const previousOrigin = origin.value;
 
     origin.value = destination.value;
-    destination.value = oldOrigin;
+    destination.value = previousOrigin;
 
-    showMessage("Locations swapped. Click Find my journey to search again.");
+    showPlannerMessage(
+      "Locations swapped. Click Find my journey to search again."
+    );
   }
 
-  // Connect the buttons.
-  findButton.addEventListener("click", findJourney);
-  swapButton.addEventListener("click", swapLocations);
+  if (findButton.dataset.plannerReady !== "true") {
+    findButton.addEventListener("click", findJourney);
+    findButton.dataset.plannerReady = "true";
+  }
+
+  if (swapButton.dataset.plannerReady !== "true") {
+    swapButton.addEventListener("click", swapLocations);
+    swapButton.dataset.plannerReady = "true";
+  }
 
   console.log("GramRoute Planner: Buttons connected successfully.");
 }
 
-// Wait until the HTML page is ready.
+/* Start the journey planner after the HTML is ready. */
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initialiseJourneyPlanner);
 } else {
   initialiseJourneyPlanner();
-}
-
-.journey-option {
-  padding: 18px;
-  background: #ffffff;
-  border: 1px solid #dce5f1;
-  border-radius: 12px;
-}
-
-.journey-option h3 {
-  margin-bottom: 8px;
-  color: #102b50;
-  font-size: 18px;
-}
-
-.journey-status {
-  display: inline-block;
-  margin: 8px 0;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: #fff7e8;
-  color: #92400e;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.journey-time-list {
-  margin-top: 10px;
-  color: #334155;
-  line-height: 1.9;
-  overflow-wrap: anywhere;
 }
