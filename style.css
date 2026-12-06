@@ -1039,3 +1039,62 @@ a:focus-visible {
     height: 340px;
   }
 }
+
+/* =========================================
+   ROAD DIRECTIONS PANEL
+========================================= */
+
+.road-directions {
+  margin: 20px 0;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #dce5f1;
+  border-radius: 14px;
+}
+
+.road-directions h3 {
+  margin-bottom: 15px;
+  color: #102b50;
+  font-size: 20px;
+}
+
+#routeInfo {
+  margin-top: 15px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.route-summary {
+  margin-bottom: 15px;
+  padding: 14px;
+  background: #eaf2ff;
+  border-radius: 10px;
+}
+
+.route-summary strong {
+  color: #102b50;
+}
+
+.route-step-list {
+  padding-left: 22px;
+  margin-top: 12px;
+}
+
+.route-step-list li {
+  padding: 7px 0;
+  line-height: 1.5;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.route-error {
+  padding: 12px;
+  color: #991b1b;
+  background: #fef2f2;
+  border-radius: 9px;
+}
+
+@media (max-width: 600px) {
+  .road-directions {
+    padding: 14px;
+  }
+} 
