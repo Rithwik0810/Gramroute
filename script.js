@@ -1,10 +1,16 @@
 
 /* =========================================
-   GRAMROUTE - COMPLETE SCRIPT
+   GRAMROUTE - COMPLETE JAVASCRIPT
+   Includes Next Bus feature
    ========================================= */
 
-/* Timings supplied for Kasumuru departures.
-   Please verify the current schedule with APSRTC. */
+
+/* =========================================
+   1. BUS TIMETABLE DATA
+   ========================================= */
+
+/* Supplied Kasumuru departure references.
+   These are NOT independently verified live timings. */
 
 const kasumuruToVenkatachalamTimes = [
   "05:00", "06:00", "07:00", "07:30", "08:00",
@@ -15,8 +21,10 @@ const kasumuruToVenkatachalamTimes = [
   "21:30", "21:45"
 ];
 
-/* The same listed buses are shown for Kasumuru to Nellore.
-   Confirm that each bus stops at Kasumuru before travelling. */
+
+/* Nellore reference times supplied by the project owner.
+   Confirm actual Kasumuru boarding times with APSRTC. */
+
 const kasumuruToNelloreTimes = [
   "05:00", "06:00", "07:00", "07:30", "08:00",
   "08:40", "09:00", "10:15", "10:45", "11:00",
@@ -26,7 +34,10 @@ const kasumuruToNelloreTimes = [
   "21:30", "21:45"
 ];
 
-/* Estimated return times only - NOT confirmed APSRTC timings. */
+
+/* Estimated return times only.
+   NOT confirmed APSRTC departure times. */
+
 const venkatachalamToKasumuruEstimatedTimes = [
   "05:25", "06:25", "07:25", "07:55", "08:25",
   "09:05", "09:25", "10:40", "11:10", "11:25",
@@ -38,10 +49,11 @@ const venkatachalamToKasumuruEstimatedTimes = [
 
 
 /* =========================================
-   LANGUAGE TRANSLATIONS
+   2. LANGUAGE TRANSLATIONS
    ========================================= */
 
 const translations = {
+
   en: {
     language: "Language",
     eyebrow: "YOUR VILLAGE TRANSPORT GUIDE",
@@ -65,27 +77,43 @@ const translations = {
     sourceText: "Timings and fares can change. Confirm the latest information with APSRTC. GramRoute is an independent student project and is not an official APSRTC service.",
     officialLink: "Visit APSRTC official website ↗",
     footer: "Made as a student project to make village transport information easier to find.",
+
     notVerified: "Not verified",
     collectingDescription: "Timetable information is being collected for this route.",
+
     venkatachalamTitle: "Kasumuru → Venkatachalam",
     nelloreTitle: "Kasumuru → Nellore",
     kavaliTitle: "Kasumuru → Kavali",
+
     venkatachalamSchedule: "Venkatachalam route",
     nelloreSchedule: "Nellore route",
     kavaliSchedule: "Kavali route",
+
     venkatachalamText: "Listed Kasumuru departure times. Confirm the bus stop and latest schedule with APSRTC.",
     nelloreText: "These are the supplied Kasumuru departure references. Confirm that the bus stops at Kasumuru and continues to Nellore.",
     kavaliText: "We are collecting reliable bus timings for Kasumuru to Kavali. Please check APSRTC before travelling.",
+
     reverseDirection: "Venkatachalam → Kasumuru",
     referenceNotice: "These are estimated return times, not confirmed APSRTC departure times.",
+
     morning: "Morning",
     afternoon: "Afternoon",
     evening: "Evening",
+
     reverseTitle: "Estimated return timetable",
     noTimes: "No confirmed timings available yet.",
+
     kasumuruNotice: "These 27 times are supplied timetable references. Please confirm the actual departure at Kasumuru before travelling.",
-    nelloreNotice: "The APSRTC page lists these times for the Nellore–Kasumur Darga service. It does not independently confirm the exact boarding time at Kasumuru village."
+    nelloreNotice: "The APSRTC page lists these times for the Nellore–Kasumur Darga service. It does not independently confirm the exact boarding time at Kasumuru village.",
+
+    nextBusHeading: "Next Bus from Kasumuru",
+    nextDeparture: "Next listed departure",
+    followingDeparture: "Following listed departure",
+    noMoreBuses: "No more listed departures today.",
+    noRouteTimes: "No timetable references are available for this route.",
+    nextBusNotice: "These are timetable references, not live bus tracking."
   },
+
 
   te: {
     language: "భాష",
@@ -110,27 +138,43 @@ const translations = {
     sourceText: "బస్సు సమయాలు, ధరలు మారవచ్చు. తాజా సమాచారం కోసం APSRTCని సంప్రదించండి. GramRoute ఒక విద్యార్థి ప్రాజెక్ట్ మాత్రమే; ఇది APSRTC అధికారిక సేవ కాదు.",
     officialLink: "APSRTC అధికారిక వెబ్‌సైట్ ↗",
     footer: "గ్రామ రవాణా సమాచారాన్ని సులభంగా అందించడానికి రూపొందించిన విద్యార్థి ప్రాజెక్ట్.",
+
     notVerified: "ధృవీకరించలేదు",
     collectingDescription: "ఈ మార్గానికి బస్సు సమయాలను సేకరిస్తున్నాము.",
+
     venkatachalamTitle: "కసుమూరు → వెంకటాచలం",
     nelloreTitle: "కసుమూరు → నెల్లూరు",
     kavaliTitle: "కసుమూరు → కావలి",
+
     venkatachalamSchedule: "వెంకటాచలం మార్గం",
     nelloreSchedule: "నెల్లూరు మార్గం",
     kavaliSchedule: "కావలి మార్గం",
+
     venkatachalamText: "కసుమూరు నుంచి బయలుదేరే సమయాలు. ప్రయాణానికి ముందు APSRTCతో నిర్ధారించండి.",
     nelloreText: "ఇవి కసుమూరు బయలుదేరే సమయాల సూచనలు. బస్సు కసుమూరులో ఆగుతుందో లేదో నిర్ధారించండి.",
     kavaliText: "కసుమూరు నుంచి కావలికి సరైన బస్సు సమయాలను సేకరిస్తున్నాము.",
+
     reverseDirection: "వెంకటాచలం → కసుమూరు",
     referenceNotice: "ఇవి అంచనా తిరుగు ప్రయాణ సమయాలు మాత్రమే. APSRTC నిర్ధారించిన సమయాలు కావు.",
+
     morning: "ఉదయం",
     afternoon: "మధ్యాహ్నం",
     evening: "సాయంత్రం",
+
     reverseTitle: "అంచనా తిరుగు ప్రయాణ సమయాలు",
     noTimes: "ఇంకా నిర్ధారిత సమయాలు అందుబాటులో లేవు.",
+
     kasumuruNotice: "ఈ 27 సమయాలు అందించిన సమయాల సూచనలు మాత్రమే. ప్రయాణానికి ముందు కసుమూరులో బయలుదేరే సమయాన్ని నిర్ధారించండి.",
-    nelloreNotice: "APSRTC పేజీలో ఈ సమయాలు నెల్లూరు–కసుమూరు దర్గా సర్వీస్ కోసం ఉన్నాయి. కసుమూరు గ్రామంలో ఖచ్చితమైన బోర్డింగ్ సమయాన్ని అవి నిర్ధారించవు."
+    nelloreNotice: "APSRTC పేజీలో ఈ సమయాలు నెల్లూరు–కసుమూరు దర్గా సర్వీస్ కోసం ఉన్నాయి. కసుమూరు గ్రామంలో ఖచ్చితమైన బోర్డింగ్ సమయాన్ని అవి నిర్ధారించవు.",
+
+    nextBusHeading: "కసుమూరు నుంచి తదుపరి బస్సు",
+    nextDeparture: "తదుపరి సూచించిన బయలుదేరు సమయం",
+    followingDeparture: "ఆ తర్వాతి సూచించిన సమయం",
+    noMoreBuses: "ఈరోజు మరిన్ని సూచించిన బస్సు సమయాలు లేవు.",
+    noRouteTimes: "ఈ మార్గానికి సమయాల సమాచారం అందుబాటులో లేదు.",
+    nextBusNotice: "ఇవి సమయ పట్టిక సూచనలు మాత్రమే. ప్రత్యక్ష బస్సు ట్రాకింగ్ కాదు."
   },
+
 
   hi: {
     language: "भाषा",
@@ -155,32 +199,48 @@ const translations = {
     sourceText: "बस के समय और किराए बदल सकते हैं। नवीनतम जानकारी APSRTC से पुष्टि करें। GramRoute एक स्वतंत्र छात्र परियोजना है, APSRTC की आधिकारिक सेवा नहीं।",
     officialLink: "APSRTC की आधिकारिक वेबसाइट देखें ↗",
     footer: "गाँव की परिवहन जानकारी को आसान बनाने के लिए बनाई गई छात्र परियोजना।",
+
     notVerified: "सत्यापित नहीं",
     collectingDescription: "इस मार्ग की समय-सारणी एकत्र की जा रही है।",
+
     venkatachalamTitle: "कसुमुरु → वेंकटचलम",
     nelloreTitle: "कसुमुरु → नेल्लोर",
     kavaliTitle: "कसुमुरु → कवली",
+
     venkatachalamSchedule: "वेंकटचलम मार्ग",
     nelloreSchedule: "नेल्लोर मार्ग",
     kavaliSchedule: "कवली मार्ग",
+
     venkatachalamText: "कसुमुरु से बस के प्रस्थान समय। यात्रा से पहले APSRTC से पुष्टि करें।",
     nelloreText: "ये कसुमुरु से प्रस्थान के लिए दिए गए समय हैं। पुष्टि करें कि बस कसुमुरु में रुकती है।",
     kavaliText: "हम कसुमुरु से कवली के लिए विश्वसनीय बस समय एकत्र कर रहे हैं।",
+
     reverseDirection: "वेंकटचलम → कसुमुरु",
     referenceNotice: "ये अनुमानित वापसी समय हैं, APSRTC द्वारा पुष्टि किए गए समय नहीं।",
+
     morning: "सुबह",
     afternoon: "दोपहर",
     evening: "शाम",
+
     reverseTitle: "अनुमानित वापसी समय-सारणी",
     noTimes: "अभी कोई पुष्टि किया गया समय उपलब्ध नहीं है।",
+
     kasumuruNotice: "ये 27 समय दिए गए संदर्भ समय हैं। यात्रा से पहले कसुमुरु से प्रस्थान की पुष्टि करें।",
-    nelloreNotice: "APSRTC पेज इन समयों को नेल्लोर–कसुमुर दरगाह सेवा के लिए दिखाता है। यह कसुमुरु गाँव से सटीक प्रस्थान की पुष्टि नहीं करता।"
+    nelloreNotice: "APSRTC पेज इन समयों को नेल्लोर–कसुमुर दरगाह सेवा के लिए दिखाता है। यह कसुमुरु गाँव से सटीक प्रस्थान की पुष्टि नहीं करता।",
+
+    nextBusHeading: "कसुमुरु से अगली बस",
+    nextDeparture: "अगला सूचीबद्ध प्रस्थान",
+    followingDeparture: "उसके बाद का प्रस्थान",
+    noMoreBuses: "आज के लिए कोई और सूचीबद्ध बस समय नहीं है।",
+    noRouteTimes: "इस मार्ग के लिए समय-सारणी उपलब्ध नहीं है।",
+    nextBusNotice: "ये समय-सारणी संदर्भ हैं, लाइव बस ट्रैकिंग नहीं।"
   }
+
 };
 
 
 /* =========================================
-   PAGE ELEMENTS
+   3. PAGE ELEMENT HELPERS
    ========================================= */
 
 let currentLanguage = "en";
@@ -197,15 +257,20 @@ function translate(key) {
 
 
 /* =========================================
-   LANGUAGE FUNCTION
+   4. LANGUAGE FUNCTION
    ========================================= */
 
 function updateLanguage() {
+
   const languageSelect = getElement("languageSelect");
 
   if (languageSelect) {
-    currentLanguage = languageSelect.value || "en";
+    currentLanguage = translations[languageSelect.value]
+      ? languageSelect.value
+      : "en";
   }
+
+  document.documentElement.lang = currentLanguage;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
@@ -217,10 +282,11 @@ function updateLanguage() {
 
 
 /* =========================================
-   TIME DISPLAY FUNCTIONS
+   5. TIME DISPLAY FUNCTIONS
    ========================================= */
 
 function createTimeGroup(title, times) {
+
   const group = document.createElement("div");
   group.className = "time-group";
 
@@ -231,18 +297,22 @@ function createTimeGroup(title, times) {
   list.className = "time-list";
 
   times.forEach((time) => {
+
     const chip = document.createElement("span");
     chip.className = "time-chip";
     chip.textContent = time;
+
     list.appendChild(chip);
   });
 
   group.append(heading, list);
+
   return group;
 }
 
 
 function renderTimeGroups(times) {
+
   const morning = times.filter(time =>
     Number(time.slice(0, 2)) < 12
   );
@@ -270,6 +340,7 @@ function renderTimeGroups(times) {
 
 
 function showNotice(headingText, paragraphText) {
+
   const notice = document.createElement("div");
   notice.className = "schedule-message";
 
@@ -293,11 +364,14 @@ function showNotice(headingText, paragraphText) {
 
 
 /* =========================================
-   ROUTE DISPLAY FUNCTIONS
+   6. Venkatachalam TIMETABLE
    ========================================= */
 
 function renderVenkatachalamTimes() {
+
   const content = getElement("scheduleContent");
+
+  if (!content) return;
 
   content.replaceChildren();
   content.className = "";
@@ -328,8 +402,15 @@ function renderVenkatachalamTimes() {
 }
 
 
+/* =========================================
+   7. NELLORE TIMETABLE
+   ========================================= */
+
 function renderNelloreTimes() {
+
   const content = getElement("scheduleContent");
+
+  if (!content) return;
 
   content.replaceChildren();
   content.className = "";
@@ -354,8 +435,15 @@ function renderNelloreTimes() {
 }
 
 
+/* =========================================
+   8. UNVERIFIED ROUTE MESSAGE
+   ========================================= */
+
 function renderUnverifiedMessage(textKey) {
+
   const content = getElement("scheduleContent");
+
+  if (!content) return;
 
   content.replaceChildren();
   content.className = "schedule-message";
@@ -378,10 +466,164 @@ function renderUnverifiedMessage(textKey) {
 
 
 /* =========================================
-   MAIN ROUTE UPDATE FUNCTION
+   9. NEXT BUS FEATURE
+   ========================================= */
+
+/* Convert HH:MM into minutes after midnight. */
+
+function timeToMinutes(time) {
+
+  const parts = time.split(":");
+
+  const hours = Number(parts[0]);
+  const minutes = Number(parts[1]);
+
+  return hours * 60 + minutes;
+}
+
+
+/* Convert 24-hour time into 12-hour display. */
+
+function formatBusTime(time) {
+
+  const parts = time.split(":");
+
+  let hours = Number(parts[0]);
+  const minutes = parts[1];
+
+  const period = hours >= 12 ? "PM" : "AM";
+
+  hours = hours % 12 || 12;
+
+  return `${hours}:${minutes} ${period}`;
+}
+
+
+/* Find and display upcoming departures. */
+
+function updateNextBus() {
+
+  const content = getElement("nextBusContent");
+  const destinationSelect = getElement("destination");
+
+  if (!content || !destinationSelect) return;
+
+  const destination = destinationSelect.value;
+
+  let times = [];
+
+  if (destination === "Venkatachalam") {
+
+    times = kasumuruToVenkatachalamTimes;
+
+  } else if (destination === "Nellore") {
+
+    times = kasumuruToNelloreTimes;
+
+  } else {
+
+    content.innerHTML = `
+      <div class="next-bus-empty">
+        ${translate("noRouteTimes")}
+      </div>
+    `;
+
+    return;
+  }
+
+  /* Get current local time from visitor's device. */
+
+  const now = new Date();
+
+  const currentMinutes =
+    now.getHours() * 60 +
+    now.getMinutes();
+
+  /* Find departures that have not yet passed. */
+
+  const upcomingTimes = times.filter(time =>
+    timeToMinutes(time) > currentMinutes
+  );
+
+  content.replaceChildren();
+
+  /* If no more departures remain today. */
+
+  if (upcomingTimes.length === 0) {
+
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "next-bus-empty";
+    emptyMessage.textContent = translate("noMoreBuses");
+
+    content.appendChild(emptyMessage);
+
+    return;
+  }
+
+  const nextTime = upcomingTimes[0];
+  const followingTime = upcomingTimes[1];
+
+  const result = document.createElement("div");
+  result.className = "next-bus-result";
+
+  /* Next departure card. */
+
+  const nextCard = document.createElement("div");
+  nextCard.className = "next-bus-item next";
+
+  const nextLabel = document.createElement("p");
+  nextLabel.textContent = translate("nextDeparture");
+
+  const nextValue = document.createElement("strong");
+  nextValue.textContent = formatBusTime(nextTime);
+
+  nextCard.append(nextLabel, nextValue);
+
+  result.appendChild(nextCard);
+
+  /* Following departure card. */
+
+  const followingCard = document.createElement("div");
+  followingCard.className = "next-bus-item";
+
+  const followingLabel = document.createElement("p");
+  followingLabel.textContent = translate("followingDeparture");
+
+  const followingValue = document.createElement("strong");
+
+  if (followingTime) {
+
+    followingValue.textContent = formatBusTime(followingTime);
+
+  } else {
+
+    followingValue.textContent = "--";
+  }
+
+  followingCard.append(followingLabel, followingValue);
+
+  result.appendChild(followingCard);
+
+  content.appendChild(result);
+
+  /* Add a clear reference-data warning. */
+
+  const notice = document.createElement("p");
+  notice.style.marginTop = "12px";
+  notice.style.fontSize = "11px";
+  notice.style.color = "#718096";
+  notice.textContent = translate("nextBusNotice");
+
+  content.appendChild(notice);
+}
+
+
+/* =========================================
+   10. MAIN ROUTE UPDATE FUNCTION
    ========================================= */
 
 function updateRoute() {
+
   const destinationSelect = getElement("destination");
 
   if (!destinationSelect) {
@@ -392,6 +634,7 @@ function updateRoute() {
   const destination = destinationSelect.value;
 
   const routeInfo = {
+
     Venkatachalam: {
       title: "venkatachalamTitle",
       schedule: "venkatachalamSchedule",
@@ -409,6 +652,7 @@ function updateRoute() {
       schedule: "kavaliSchedule",
       description: "kavaliText"
     }
+
   };
 
   const selectedRoute = routeInfo[destination] ||
@@ -431,7 +675,9 @@ function updateRoute() {
   }
 
   if (destinationValue) {
-    destinationValue.textContent = destination;
+    destinationValue.textContent = translate(selectedRoute.title)
+      .split("→")[1]
+      ?.trim() || destination;
   }
 
   if (serviceValue) {
@@ -439,8 +685,11 @@ function updateRoute() {
   }
 
   if (timetableValue) {
+
     timetableValue.textContent =
-      destination === "Kavali" ? translate("noTimes") : "27 listed times";
+      destination === "Kavali"
+        ? translate("noTimes")
+        : "27 reference times";
   }
 
   if (statusPill) {
@@ -453,23 +702,33 @@ function updateRoute() {
       translate(selectedRoute.description);
   }
 
+  /* Display the selected route's timetable. */
+
   if (destination === "Venkatachalam") {
+
     renderVenkatachalamTimes();
 
   } else if (destination === "Nellore") {
+
     renderNelloreTimes();
 
   } else {
+
     renderUnverifiedMessage("kavaliText");
   }
+
+  /* Update Next Bus whenever destination changes. */
+
+  updateNextBus();
 }
 
 
 /* =========================================
-   START THE WEBSITE
+   11. INITIALISE GRAMROUTE
    ========================================= */
 
 function initialiseGramRoute() {
+
   const destinationSelect = getElement("destination");
   const languageSelect = getElement("languageSelect");
 
@@ -482,10 +741,26 @@ function initialiseGramRoute() {
   }
 
   updateLanguage();
+
+  /* Refresh Next Bus information every minute. */
+
+  setInterval(updateNextBus, 60000);
 }
 
+
+/* =========================================
+   12. START WEBSITE
+   ========================================= */
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initialiseGramRoute);
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiseGramRoute
+  );
+
 } else {
+
   initialiseGramRoute();
+
 }
