@@ -891,7 +891,7 @@ if (document.readyState === "loading") {
 }
 
 /* =========================================
-   14. GRAMROUTE INTERACTIVE MAP
+   14. GRAMROUTE MAP AND ROAD DIRECTIONS
 ========================================= */
 
 function initialiseGramRouteMap() {
@@ -899,19 +899,26 @@ function initialiseGramRouteMap() {
   const locationSelect = document.getElementById("mapLocation");
   const showButton = document.getElementById("showMapLocation");
 
-  if (!mapElement || !locationSelect || !showButton) {
-    console.log("GramRoute Map: Map section not found.");
+  const routeFrom = document.getElementById("routeFrom");
+  const routeTo = document.getElementById("routeTo");
+  const directionsButton = document.getElementById("getRoadDirections");
+  const routeInfo = document.getElementById("routeInfo");
+
+  if (!mapElement) {
     return;
   }
 
   if (typeof L === "undefined") {
-    console.error("GramRoute Map: Leaflet library did not load.");
-    mapElement.textContent =
-      "Map could not load. Please check your internet connection.";
+    console.error("Leaflet did not load.");
+
+    if (routeInfo) {
+      routeInfo.textContent =
+        "The map library could not load. Check your internet connection.";
+    }
+
     return;
   }
 
-  // Prevent duplicate map initialisation.
   if (mapElement.dataset.mapReady === "true") {
     return;
   }
@@ -957,10 +964,16 @@ function initialiseGramRouteMap() {
     const marker = L.marker(location.coordinates).addTo(map);
 
     marker.bindPopup(
-      `<strong>${location.name}</strong><br>Approximate location`
+      "<strong>" + location.name + "</strong><br>Approximate location"
     );
 
     markers[key] = marker;
+
+    marker.on("click", function () {
+      if (locationSelect) {
+        locationSelect.value = key;
+      }
+    });
   });
 
   const allCoordinates = Object.keys(locations).map(function (key) {
@@ -971,39 +984,262 @@ function initialiseGramRouteMap() {
     padding: [35, 35]
   });
 
-  function showSelectedLocation() {
-    const selected = locationSelect.value;
-    const location = locations[selected];
+  let routeLayer = null;
 
-    if (!location) {
+  // Show a selected location.
+  if (showButton && locationSelect) {
+    showButton.addEventListener("click", function () {
+      const selected = locationSelect.value;
+      const location = locations[selected];
+
+      if (!location) {
+        return;
+      }
+
+      map.flyTo(location.coordinates, 14);
+      markers[selected].openPopup();
+    });
+  }
+
+  // Format distance.
+  function formatDistance(metres) {
+    if (metres >= 1000) {
+      return (metres / 1000).toFixed(1) + " km";
+    }
+
+    return Math.round(metres) + " m";
+  }
+
+  // Format estimated travel time.
+  function formatDuration(seconds) {
+    const totalMinutes = Math.round(seconds / 60);
+
+    if (totalMinutes >= 60) {
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      return hours + " hr " + minutes + " min";
+    }
+
+    return totalMinutes + " min";
+  }
+
+  // Create a readable direction from the routing instructions.
+  function describeStep(step) {
+    const maneuver = step.maneuver || {};
+    const type = maneuver.type || "continue";
+    const modifier = maneuver.modifier || "";
+    const roadName = step.name || "";
+
+    let instruction = "";
+
+    if (type === "depart") {
+      instruction = "Start your journey";
+    } else if (type === "arrive") {
+      instruction = "You have arrived at your destination";
+    } else if (type === "turn" || type === "end of road") {
+      instruction = "Turn " + modifier;
+    } else if (type === "roundabout" || type === "rotary") {
+      instruction = "At the roundabout, continue " + modifier;
+    } else if (type === "merge") {
+      instruction = "Merge " + modifier;
+    } else if (type === "fork") {
+      instruction = "At the fork, keep " + modifier;
+    } else if (type === "new name") {
+      instruction = "Continue";
+    } else {
+      instruction = "Continue " + modifier;
+    }
+
+    if (roadName) {
+      instruction += " onto " + roadName;
+    }
+
+    return instruction;
+  }
+
+  function showRouteMessage(message, isError) {
+    if (!routeInfo) {
       return;
     }
 
-    map.flyTo(location.coordinates, 14);
+    routeInfo.replaceChildren();
 
-    markers[selected].openPopup();
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+
+    if (isError) {
+      paragraph.className = "route-error";
+    }
+
+    routeInfo.appendChild(paragraph);
   }
 
-  showButton.addEventListener("click", showSelectedLocation);
+  // Request a road route from OSRM.
+  async function getRoadDirections() {
+    if (!routeFrom || !routeTo || !routeInfo) {
+      return;
+    }
 
-  // Allow users to select a location by clicking its marker.
-  Object.keys(markers).forEach(function (key) {
-    markers[key].on("click", function () {
-      locationSelect.value = key;
-    });
-  });
+    const fromKey = routeFrom.value;
+    const toKey = routeTo.value;
+
+    if (fromKey === toKey) {
+      showRouteMessage(
+        "Please select two different locations.",
+        true
+      );
+      return;
+    }
+
+    const from = locations[fromKey];
+    const to = locations[toKey];
+
+    if (!from || !to) {
+      showRouteMessage(
+        "Please select valid locations.",
+        true
+      );
+      return;
+    }
+
+    showRouteMessage("Finding a road route. Please wait...", false);
+
+    if (directionsButton) {
+      directionsButton.disabled = true;
+      directionsButton.textContent = "Finding Route...";
+    }
+
+    try {
+      // OSRM expects longitude first, then latitude.
+      const start =
+        from.coordinates[1] + "," + from.coordinates[0];
+
+      const end =
+        to.coordinates[1] + "," + to.coordinates[0];
+
+      const requestUrl =
+        "https://router.project-osrm.org/route/v1/driving/" +
+        start + ";" + end +
+        "?overview=full&geometries=geojson&steps=true";
+
+      const response = await fetch(requestUrl);
+
+      if (!response.ok) {
+        throw new Error("The routing service could not be reached.");
+      }
+
+      const data = await response.json();
+
+      if (data.code !== "Ok" || !data.routes || !data.routes.length) {
+        throw new Error("No road route was found for these locations.");
+      }
+
+      const route = data.routes[0];
+
+      // Remove the previous route line.
+      if (routeLayer) {
+        map.removeLayer(routeLayer);
+      }
+
+      // Draw the new road route.
+      routeLayer = L.geoJSON(route.geometry, {
+        style: {
+          color: "#155eef",
+          weight: 6,
+          opacity: 0.85
+        }
+      }).addTo(map);
+
+      // Zoom to show the complete route.
+      map.fitBounds(routeLayer.getBounds(), {
+        padding: [35, 35]
+      });
+
+      // Show route summary.
+      routeInfo.replaceChildren();
+
+      const summary = document.createElement("div");
+      summary.className = "route-summary";
+
+      const heading = document.createElement("strong");
+      heading.textContent = from.name + " → " + to.name;
+
+      const distance = document.createElement("p");
+      distance.textContent =
+        "Estimated road distance: " + formatDistance(route.distance);
+
+      const duration = document.createElement("p");
+      duration.textContent =
+        "Estimated travel time: " + formatDuration(route.duration);
+
+      summary.append(heading, distance, duration);
+
+      const note = document.createElement("p");
+      note.textContent =
+        "Routing estimate only. Actual travel time can vary with traffic, road conditions and stops.";
+
+      routeInfo.append(summary, note);
+
+      // Show turn-by-turn directions.
+      const steps = route.legs &&
+        route.legs[0] &&
+        route.legs[0].steps
+        ? route.legs[0].steps
+        : [];
+
+      if (steps.length > 0) {
+        const stepHeading = document.createElement("h4");
+        stepHeading.textContent = "Road directions";
+
+        const list = document.createElement("ol");
+        list.className = "route-step-list";
+
+        steps.forEach(function (step) {
+          const item = document.createElement("li");
+
+          item.textContent =
+            describeStep(step) +
+            " — " +
+            formatDistance(step.distance);
+
+          list.appendChild(item);
+        });
+
+        routeInfo.append(stepHeading, list);
+      }
+
+    } catch (error) {
+      console.error("GramRoute directions error:", error);
+
+      showRouteMessage(
+        error.message ||
+        "Could not find directions. Please try again later.",
+        true
+      );
+
+    } finally {
+      if (directionsButton) {
+        directionsButton.disabled = false;
+        directionsButton.textContent = "Get Road Directions";
+      }
+    }
+  }
+
+  if (directionsButton) {
+    directionsButton.addEventListener("click", getRoadDirections);
+  }
 
   mapElement.dataset.mapReady = "true";
 
-  // Help the map display correctly after the page layout loads.
   setTimeout(function () {
     map.invalidateSize();
   }, 300);
 
-  console.log("GramRoute Map: Loaded successfully.");
+  console.log("GramRoute Map and Road Directions loaded.");
 }
 
-/* Start the map after the page is ready. */
+/* Start map after HTML is ready. */
 
 if (document.readyState === "loading") {
   document.addEventListener(
@@ -1012,4 +1248,4 @@ if (document.readyState === "loading") {
   );
 } else {
   initialiseGramRouteMap();
-}
+} 
