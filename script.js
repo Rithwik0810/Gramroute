@@ -1,5 +1,7 @@
-const busTimes = [
-  
+
+// GRAMROUTE - Main JavaScript
+
+// Kasumuru to Venkatachalam: times supplied by the project owner.
 const kasumuruToVenkatachalamTimes = [
   "05:00", "06:00", "07:00", "07:30", "08:00",
   "08:40", "09:00", "10:15", "10:45", "11:00",
@@ -9,6 +11,7 @@ const kasumuruToVenkatachalamTimes = [
   "21:30", "21:45"
 ];
 
+// Estimated return times, not confirmed APSRTC departures.
 const venkatachalamToKasumuruEstimatedTimes = [
   "05:25", "06:25", "07:25", "07:55", "08:25",
   "09:05", "09:25", "10:40", "11:10", "11:25",
@@ -18,9 +21,6 @@ const venkatachalamToKasumuruEstimatedTimes = [
   "21:55", "22:10"
 ];
 
-];
-
-// These are the translations used by the page.
 const translations = {
   en: {
     language: "Language",
@@ -37,8 +37,6 @@ const translations = {
     timetable: "Timetable",
     destination: "Destination",
     busInformation: "BUS INFORMATION",
-    collectingTitle: "Timetable not yet verified",
-    collectingText: "We are collecting reliable bus timings for Kasumuru to Venkatachalam. Please check the official APSRTC source before travelling.",
     fareHeading: "Fare information",
     fareNote: "Fare details for the selected route have not yet been verified.",
     checkBeforeTravel: "Please check before travelling",
@@ -51,19 +49,24 @@ const translations = {
     nelloreTitle: "Kasumuru → Nellore",
     kavaliTitle: "Kasumuru → Kavali",
     venkatachalamSchedule: "Venkatachalam route",
-    nelloreSchedule: "Nellore route information",
+    nelloreSchedule: "Nellore route",
     kavaliSchedule: "Kavali route",
-    venkatachalamText: "We are collecting reliable bus timings for Kasumuru to Venkatachalam. Please check the official APSRTC source before travelling.",
-    kavaliText: "We are collecting reliable bus timings for Kasumuru to Kavali. Please check the official APSRTC source before travelling.",
-    nelloreText: "The times currently recorded are for the reverse direction: Nellore → Kasumuru. We do not yet have a confirmed timetable for Kasumuru → Nellore.",
-    reverseDirection: "Existing timetable reference: Nellore → Kasumuru",
-    referenceNotice: "These 27 times were supplied for the Nellore → Kasumuru direction and are awaiting fresh verification. They are shown as a reference only, not as a confirmed live schedule.",
+    collectingTitle: "Timetable not yet verified",
+    venkatachalamText: "The times below were supplied for this route. Please confirm them with APSRTC before travelling.",
+    nelloreText: "A confirmed timetable for Kasumuru to Nellore is not currently available here.",
+    kavaliText: "A confirmed timetable for Kasumuru to Kavali is not currently available here.",
     morning: "Morning",
     afternoon: "Afternoon",
     evening: "Evening",
-    reverseTitle: "Reverse-direction timetable reference",
-    noTimes: "No confirmed timings available yet."
+    outboundTitle: "Kasumuru → Venkatachalam",
+    outboundNote: "27 times supplied for Kasumuru departures. Confirm the latest schedule with APSRTC.",
+    returnTitle: "Venkatachalam → Kasumuru (estimated)",
+    returnNote: "These are estimated times based on an approximate 25–30 minute journey from Nellore. They are not confirmed APSRTC departure times.",
+    listedTimes: "27 listed times",
+    scheduleReference: "User-provided schedule",
+    noTimes: "No timings available."
   },
+
   te: {
     language: "భాష",
     eyebrow: "మీ గ్రామ రవాణా సమాచారం",
@@ -79,8 +82,6 @@ const translations = {
     timetable: "సమయ పట్టిక",
     destination: "గమ్యస్థానం",
     busInformation: "బస్సు సమాచారం",
-    collectingTitle: "సమయ పట్టిక ఇంకా ధృవీకరించబడలేదు",
-    collectingText: "కసుమూరు నుంచి వెంకటాచలం మార్గానికి సరైన బస్సు సమయాలను సేకరిస్తున్నాము. ప్రయాణానికి ముందు APSRTC అధికారిక సమాచారాన్ని పరిశీలించండి.",
     fareHeading: "టికెట్ ధర సమాచారం",
     fareNote: "ఎంచుకున్న మార్గానికి టికెట్ ధర ఇంకా ధృవీకరించబడలేదు.",
     checkBeforeTravel: "ప్రయాణానికి ముందు పరిశీలించండి",
@@ -93,19 +94,24 @@ const translations = {
     nelloreTitle: "కసుమూరు → నెల్లూరు",
     kavaliTitle: "కసుమూరు → కావలి",
     venkatachalamSchedule: "వెంకటాచలం మార్గం",
-    nelloreSchedule: "నెల్లూరు మార్గ సమాచారం",
+    nelloreSchedule: "నెల్లూరు మార్గం",
     kavaliSchedule: "కావలి మార్గం",
-    venkatachalamText: "కసుమూరు నుంచి వెంకటాచలం మార్గానికి సరైన బస్సు సమయాలను సేకరిస్తున్నాము. ప్రయాణానికి ముందు APSRTC అధికారిక సమాచారాన్ని పరిశీలించండి.",
-    kavaliText: "కసుమూరు నుంచి కావలి మార్గానికి సరైన బస్సు సమయాలను సేకరిస్తున్నాము. ప్రయాణానికి ముందు APSRTC అధికారిక సమాచారాన్ని పరిశీలించండి.",
-    nelloreText: "ప్రస్తుతం నమోదు చేసిన సమయాలు వ్యతిరేక దిశకు సంబంధించినవి: నెల్లూరు → కసుమూరు. కసుమూరు → నెల్లూరు సమయ పట్టిక ఇంకా నిర్ధారించబడలేదు.",
-    reverseDirection: "ఇప్పటికే ఉన్న సమయ పట్టిక: నెల్లూరు → కసుమూరు",
-    referenceNotice: "ఈ 27 సమయాలు నెల్లూరు → కసుమూరు దిశకు అందించబడ్డాయి. తాజా ధృవీకరణ కోసం ఎదురుచూస్తున్నాయి. ఇవి సూచన కోసం మాత్రమే; నిర్ధారిత ప్రత్యక్ష సమయ పట్టిక కాదు.",
+    collectingTitle: "సమయ పట్టిక ఇంకా ధృవీకరించబడలేదు",
+    venkatachalamText: "క్రింద ఉన్న సమయాలు ఈ మార్గం కోసం అందించబడ్డాయి. ప్రయాణానికి ముందు APSRTCతో నిర్ధారించండి.",
+    nelloreText: "కసుమూరు నుంచి నెల్లూరుకు నిర్ధారిత సమయ పట్టిక ప్రస్తుతం అందుబాటులో లేదు.",
+    kavaliText: "కసుమూరు నుంచి కావలికి నిర్ధారిత సమయ పట్టిక ప్రస్తుతం అందుబాటులో లేదు.",
     morning: "ఉదయం",
     afternoon: "మధ్యాహ్నం",
     evening: "సాయంత్రం",
-    reverseTitle: "వ్యతిరేక దిశ సమయ పట్టిక సూచన",
-    noTimes: "ఇంకా నిర్ధారిత సమయాలు అందుబాటులో లేవు."
+    outboundTitle: "కసుమూరు → వెంకటాచలం",
+    outboundNote: "కసుమూరు నుంచి బయలుదేరే 27 సమయాలు అందించబడ్డాయి. APSRTCతో తాజా సమయాలను నిర్ధారించండి.",
+    returnTitle: "వెంకటాచలం → కసుమూరు (అంచనా)",
+    returnNote: "నెల్లూరు నుంచి సుమారు 25–30 నిమిషాల ప్రయాణాన్ని ఆధారంగా చేసుకున్న అంచనా సమయాలు. ఇవి APSRTC నిర్ధారించిన బయలుదేరు సమయాలు కావు.",
+    listedTimes: "27 సమయాలు",
+    scheduleReference: "వినియోగదారు అందించిన సమయాలు",
+    noTimes: "సమయాలు అందుబాటులో లేవు."
   },
+
   hi: {
     language: "भाषा",
     eyebrow: "आपके गाँव की परिवहन जानकारी",
@@ -121,8 +127,6 @@ const translations = {
     timetable: "समय-सारणी",
     destination: "गंतव्य",
     busInformation: "बस की जानकारी",
-    collectingTitle: "समय-सारणी अभी सत्यापित नहीं है",
-    collectingText: "हम कसुमुरु से वेंकटचलम के लिए विश्वसनीय बस समय एकत्र कर रहे हैं। यात्रा से पहले APSRTC की आधिकारिक जानकारी देखें।",
     fareHeading: "किराए की जानकारी",
     fareNote: "चुने गए मार्ग का किराया अभी सत्यापित नहीं है।",
     checkBeforeTravel: "यात्रा से पहले जाँचें",
@@ -135,21 +139,26 @@ const translations = {
     nelloreTitle: "कसुमुरु → नेल्लोर",
     kavaliTitle: "कसुमुरु → कवली",
     venkatachalamSchedule: "वेंकटचलम मार्ग",
-    nelloreSchedule: "नेल्लोर मार्ग की जानकारी",
+    nelloreSchedule: "नेल्लोर मार्ग",
     kavaliSchedule: "कवली मार्ग",
-    venkatachalamText: "हम कसुमुरु से वेंकटचलम के लिए विश्वसनीय बस समय एकत्र कर रहे हैं। यात्रा से पहले APSRTC की आधिकारिक जानकारी देखें।",
-    kavaliText: "हम कसुमुरु से कवली के लिए विश्वसनीय बस समय एकत्र कर रहे हैं। यात्रा से पहले APSRTC की आधिकारिक जानकारी देखें।",
-    nelloreText: "वर्तमान में दर्ज समय विपरीत दिशा के हैं: नेल्लोर → कसुमुरु। कसुमुरु → नेल्लोर की पुष्टि की गई समय-सारणी अभी उपलब्ध नहीं है।",
-    reverseDirection: "मौजूदा समय-सारणी संदर्भ: नेल्लोर → कसुमुरु",
-    referenceNotice: "ये 27 समय नेल्लोर → कसुमुरु दिशा के लिए दिए गए थे और इनकी नई पुष्टि बाकी है। इन्हें केवल संदर्भ के लिए दिखाया गया है, निश्चित लाइव समय-सारणी के रूप में नहीं।",
+    collectingTitle: "समय-सारणी अभी सत्यापित नहीं है",
+    venkatachalamText: "नीचे दिए गए समय इस मार्ग के लिए उपलब्ध कराए गए हैं। यात्रा से पहले APSRTC से पुष्टि करें।",
+    nelloreText: "कसुमुरु से नेल्लोर के लिए पुष्टि की गई समय-सारणी अभी उपलब्ध नहीं है।",
+    kavaliText: "कसुमुरु से कवली के लिए पुष्टि की गई समय-सारणी अभी उपलब्ध नहीं है।",
     morning: "सुबह",
     afternoon: "दोपहर",
     evening: "शाम",
-    reverseTitle: "विपरीत दिशा की समय-सारणी का संदर्भ",
-    noTimes: "अभी कोई पुष्टि किया गया समय उपलब्ध नहीं है।"
+    outboundTitle: "कसुमुरु → वेंकटचलम",
+    outboundNote: "कसुमुरु से प्रस्थान के 27 समय उपलब्ध कराए गए हैं। APSRTC से नवीनतम समय की पुष्टि करें।",
+    returnTitle: "वेंकटचलम → कसुमुरु (अनुमानित)",
+    returnNote: "ये नेल्लोर से लगभग 25–30 मिनट की यात्रा के आधार पर अनुमानित समय हैं। ये APSRTC के पुष्ट प्रस्थान समय नहीं हैं।",
+    listedTimes: "27 दिए गए समय",
+    scheduleReference: "उपयोगकर्ता द्वारा दिया गया समय",
+    noTimes: "समय उपलब्ध नहीं हैं।"
   }
 };
 
+// Get page controls.
 const destinationSelect = document.getElementById("destination");
 const languageSelect = document.getElementById("languageSelect");
 
@@ -159,35 +168,37 @@ function translate(key) {
   return translations[currentLanguage][key] || translations.en[key] || key;
 }
 
+// Update fixed page text when language changes.
 function renderStaticTranslations() {
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
+  document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.dataset.i18n;
-    element.innerHTML = translate(key);
+    if (translate(key)) {
+      element.innerHTML = translate(key);
+    }
   });
 }
 
+// Route names and headings.
 function getRouteDetails(destination) {
-  const routeData = {
+  const routes = {
     Venkatachalam: {
       titleKey: "venkatachalamTitle",
-      scheduleKey: "venkatachalamSchedule",
-      descriptionKey: "venkatachalamText"
+      scheduleKey: "venkatachalamSchedule"
     },
     Nellore: {
       titleKey: "nelloreTitle",
-      scheduleKey: "nelloreSchedule",
-      descriptionKey: "nelloreText"
+      scheduleKey: "nelloreSchedule"
     },
     Kavali: {
       titleKey: "kavaliTitle",
-      scheduleKey: "kavaliSchedule",
-      descriptionKey: "kavaliText"
+      scheduleKey: "kavaliSchedule"
     }
   };
 
-  return routeData[destination] || routeData.Venkatachalam;
+  return routes[destination] || routes.Venkatachalam;
 }
 
+// Create a group of timetable entries.
 function createTimeGroup(title, times) {
   const group = document.createElement("div");
   group.className = "time-group";
@@ -198,28 +209,31 @@ function createTimeGroup(title, times) {
   const list = document.createElement("div");
   list.className = "time-list";
 
-  times.forEach((time) => {
+  times.forEach(time => {
     const chip = document.createElement("span");
     chip.className = "time-chip";
     chip.textContent = time;
     list.appendChild(chip);
   });
 
-  group.appendChild(heading);
-  group.appendChild(list);
-
+  group.append(heading, list);
   return group;
 }
 
+// Split times into morning, afternoon and evening.
 function renderTimeGroups(times) {
-  const morning = times.filter(time => Number(time.slice(0, 2)) < 12);
+  const morning = times.filter(time =>
+    Number(time.slice(0, 2)) < 12
+  );
 
   const afternoon = times.filter(time => {
     const hour = Number(time.slice(0, 2));
     return hour >= 12 && hour < 17;
   });
 
-  const evening = times.filter(time => Number(time.slice(0, 2)) >= 17);
+  const evening = times.filter(time =>
+    Number(time.slice(0, 2)) >= 17
+  );
 
   const container = document.createElement("div");
   container.className = "time-groups";
@@ -233,53 +247,61 @@ function renderTimeGroups(times) {
   return container;
 }
 
+// Show both directions for the Venkatachalam route.
 function renderVenkatachalamTimes() {
   const content = document.getElementById("scheduleContent");
   content.replaceChildren();
   content.className = "";
 
-  const notice = document.createElement("div");
-  notice.className = "schedule-message";
+  // Outbound direction.
+  const outboundNotice = document.createElement("div");
+  outboundNotice.className = "schedule-message";
 
-  const icon = document.createElement("span");
-  icon.className = "message-icon";
-  icon.textContent = "ℹ️";
+  const outboundIcon = document.createElement("span");
+  outboundIcon.className = "message-icon";
+  outboundIcon.textContent = "🚌";
 
-  const message = document.createElement("div");
-  const heading = document.createElement("h3");
-  heading.textContent = "Kasumuru → Venkatachalam";
+  const outboundMessage = document.createElement("div");
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent =
-    "27 timetable entries supplied for Kasumuru departures. Please confirm current timings with APSRTC before travelling.";
+  const outboundHeading = document.createElement("h3");
+  outboundHeading.textContent = translate("outboundTitle");
 
-  message.append(heading, paragraph);
-  notice.append(icon, message);
+  const outboundParagraph = document.createElement("p");
+  outboundParagraph.textContent = translate("outboundNote");
 
+  outboundMessage.append(outboundHeading, outboundParagraph);
+  outboundNotice.append(outboundIcon, outboundMessage);
+
+  const outboundGroups = renderTimeGroups(
+    kasumuruToVenkatachalamTimes
+  );
+
+  // Return direction.
   const returnHeading = document.createElement("h3");
-  returnHeading.textContent =
-    "Venkatachalam → Kasumuru (estimated times)";
-  returnHeading.style.margin = "20px 0 10px";
+  returnHeading.textContent = translate("returnTitle");
+  returnHeading.style.margin = "24px 0 8px";
 
   const returnNotice = document.createElement("p");
-  returnNotice.textContent =
-    "These times are estimates based on an approximate 25–30 minute journey from Nellore. They are not confirmed departure times.";
+  returnNotice.textContent = translate("returnNote");
+  returnNotice.style.fontSize = "12px";
+  returnNotice.style.lineHeight = "1.7";
+  returnNotice.style.color = "#6d7890";
+  returnNotice.style.marginBottom = "12px";
 
   const returnGroups = renderTimeGroups(
     venkatachalamToKasumuruEstimatedTimes
   );
 
   content.append(
-    notice,
-    renderTimeGroups(kasumuruToVenkatachalamTimes),
+    outboundNotice,
+    outboundGroups,
     returnHeading,
     returnNotice,
     returnGroups
   );
 }
 
-
-
+// Show a message when no timetable is available.
 function renderUnverifiedMessage(textKey) {
   const content = document.getElementById("scheduleContent");
   content.replaceChildren();
@@ -300,15 +322,71 @@ function renderUnverifiedMessage(textKey) {
   message.append(heading, paragraph);
   content.append(icon, message);
 }
-if (destination === "Venkatachalam") {
-  renderVenkatachalamTimes();
-} else if (destination === "Nellore") {
-  renderUnverifiedMessage("nelloreText");
-} else {
-  renderUnverifiedMessage("kavaliText");
+
+// Update the page when the destination changes.
+function updateRoute() {
+  const destination = destinationSelect.value;
+  const details = getRouteDetails(destination);
+
+  document.getElementById("routeTitle").textContent =
+    translate(details.titleKey);
+
+  document.getElementById("scheduleTitle").textContent =
+    translate(details.scheduleKey);
+
+  document.getElementById("destinationValue").textContent =
+    destination;
+
+  document.getElementById("serviceValue").textContent = "APSRTC";
+
+  const timetableValue = document.getElementById("timetableValue");
+  const status = document.getElementById("statusPill");
+
+  if (destination === "Venkatachalam") {
+    document.getElementById("routeDescription").textContent =
+      translate("venkatachalamText");
+
+    timetableValue.textContent = translate("listedTimes");
+    status.textContent = translate("scheduleReference");
+    status.className = "status-pill reference";
+
+    renderVenkatachalamTimes();
+
+  } else if (destination === "Nellore") {
+    document.getElementById("routeDescription").textContent =
+      translate("collectingDescription");
+
+    timetableValue.textContent = translate("notVerified");
+    status.textContent = translate("notVerified");
+    status.className = "status-pill pending";
+
+    renderUnverifiedMessage("nelloreText");
+
+  } else {
+    document.getElementById("routeDescription").textContent =
+      translate("collectingDescription");
+
+    timetableValue.textContent = translate("notVerified");
+    status.textContent = translate("notVerified");
+    status.className = "status-pill pending";
+
+    renderUnverifiedMessage("kavaliText");
+  }
 }
+
+// Update the page language.
+function updateLanguage() {
+  currentLanguage = languageSelect.value;
+  document.documentElement.lang = currentLanguage;
+
+  renderStaticTranslations();
+  updateRoute();
+}
+
+// Listen for user selections.
 destinationSelect.addEventListener("change", updateRoute);
 languageSelect.addEventListener("change", updateLanguage);
 
-// Show the selected destination when the page first opens.
+// Initial page display.
+renderStaticTranslations();
 updateRoute();
