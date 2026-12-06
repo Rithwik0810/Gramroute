@@ -251,37 +251,65 @@
     </p>
   </div>
 
+ <div class="map-controls">
+  <label for="mapLocation">Explore a location</label>
+
+  <select id="mapLocation">
+    <option value="kasumuru">Kasumuru</option>
+    <option value="venkatachalam">Venkatachalam</option>
+    <option value="nellore">Nellore</option>
+    <option value="kavali">Kavali</option>
+  </select>
+
+  <button type="button" id="showMapLocation">
+    Show Location
+  </button>
+</div>
+
+<div class="road-directions">
+  <h3>Find Road Directions</h3>
+
   <div class="map-controls">
+    <label for="routeFrom">From</label>
 
-    <label for="mapLocation">
-      Choose a location
-    </label>
-
-    <select id="mapLocation">
+    <select id="routeFrom">
       <option value="kasumuru">Kasumuru</option>
       <option value="venkatachalam">Venkatachalam</option>
       <option value="nellore">Nellore</option>
       <option value="kavali">Kavali</option>
     </select>
 
-    <button type="button" id="showMapLocation">
-      Show Location
-    </button>
+    <label for="routeTo">To</label>
 
+    <select id="routeTo">
+      <option value="venkatachalam">Venkatachalam</option>
+      <option value="kasumuru">Kasumuru</option>
+      <option value="nellore">Nellore</option>
+      <option value="kavali">Kavali</option>
+    </select>
+
+    <button type="button" id="getRoadDirections">
+      Get Road Directions
+    </button>
   </div>
 
-  <div
-    id="gramRouteMap"
-    role="region"
-    aria-label="Interactive map showing Kasumuru, Venkatachalam, Nellore and Kavali"
-  ></div>
+  <div id="routeInfo" aria-live="polite">
+    Choose your starting point and destination to find a road route.
+  </div>
+</div>
 
-  <p class="map-disclaimer">
-    Map markers show approximate town and village locations.
-    They do not indicate live buses, confirmed bus stops,
-    or exact bus routes.
-  </p>
+<div
+  id="gramRouteMap"
+  role="region"
+  aria-label="Interactive road map"
+></div>
 
+<p class="map-disclaimer">
+  Road directions and travel estimates are provided by a routing service.
+  They are not live traffic information or confirmed bus routes.
+  Locations are approximate.
+</p> 
+  
 </section>
       
       <section class="fare-section">
