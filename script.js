@@ -1272,3 +1272,36 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+
+// CONNECTION STATUS
+function initialiseConnectionStatus() {
+  const status = document.getElementById("connectionStatus");
+  const text = document.getElementById("connectionStatusText");
+
+  if (!status || !text) return;
+
+  function updateConnectionStatus() {
+    const online = navigator.onLine;
+
+    status.classList.toggle("is-offline", !online);
+    status.classList.remove("is-checking");
+
+    text.textContent = online
+      ? "Online — internet connection detected"
+      : "Offline — saved timetable remains available";
+  }
+
+  updateConnectionStatus();
+
+  window.addEventListener("online", updateConnectionStatus);
+  window.addEventListener("offline", updateConnectionStatus);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiseConnectionStatus
+  );
+} else {
+  initialiseConnectionStatus();
+} 
