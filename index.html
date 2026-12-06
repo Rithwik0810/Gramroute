@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,19 +28,30 @@
   <main>
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow" data-i18n="eyebrow">YOUR VILLAGE TRANSPORT GUIDE</p>
-        <h1 data-i18n="heroTitle">Know your route.<br>Plan your journey.</h1>
+        <p class="eyebrow" data-i18n="eyebrow">
+          YOUR VILLAGE TRANSPORT GUIDE
+        </p>
+
+        <h1 data-i18n="heroTitle">
+          Know your route.<br>Plan your journey.
+        </h1>
+
         <p class="hero-description" data-i18n="heroDescription">
           Simple bus information for people travelling from Kasumuru.
         </p>
-        <span class="project-tag" data-i18n="projectTag">Student community project</span>
+
+        <span class="project-tag" data-i18n="projectTag">
+          Student community project
+        </span>
       </div>
     </section>
 
     <section class="main-card">
       <div class="section-heading">
         <div>
-          <p class="eyebrow dark-eyebrow" data-i18n="planJourney">PLAN YOUR JOURNEY</p>
+          <p class="eyebrow dark-eyebrow" data-i18n="planJourney">
+            PLAN YOUR JOURNEY
+          </p>
           <h2 data-i18n="routeHeading">Find your bus route</h2>
         </div>
         <span class="bus-symbol">🚌</span>
@@ -73,12 +85,19 @@
 
       <div class="route-result">
         <div>
-          <p class="result-label" data-i18n="selectedRoute">SELECTED ROUTE</p>
-          <h3 id="routeTitle">Kasumuru → Venkatachalam</h3>
+          <p class="result-label" data-i18n="selectedRoute">
+            SELECTED ROUTE
+          </p>
+
+          <h3 id="routeTitle">
+            Kasumuru → Venkatachalam
+          </h3>
+
           <p id="routeDescription" class="route-description">
             Timetable information is being collected for this route.
           </p>
         </div>
+
         <span class="route-icon">🛣️</span>
       </div>
 
@@ -88,11 +107,13 @@
           <p data-i18n="service">Service</p>
           <strong id="serviceValue">APSRTC</strong>
         </article>
+
         <article class="info-card">
           <span class="info-icon">🕒</span>
           <p data-i18n="timetable">Timetable</p>
           <strong id="timetableValue">Not verified</strong>
         </article>
+
         <article class="info-card">
           <span class="info-icon">📍</span>
           <p data-i18n="destination">Destination</p>
@@ -103,26 +124,62 @@
       <section class="schedule-section" aria-live="polite">
         <div class="schedule-heading">
           <div>
-            <p class="eyebrow dark-eyebrow" data-i18n="busInformation">BUS INFORMATION</p>
+            <p class="eyebrow dark-eyebrow" data-i18n="busInformation">
+              BUS INFORMATION
+            </p>
             <h2 id="scheduleTitle">Venkatachalam route</h2>
           </div>
-          <span class="status-pill pending" id="statusPill">Not verified</span>
+
+          <span class="status-pill pending" id="statusPill">
+            Not verified
+          </span>
         </div>
 
         <div id="scheduleContent" class="schedule-message">
           <span class="message-icon">📝</span>
+
           <div>
-            <h3 data-i18n="collectingTitle">Timetable not yet verified</h3>
+            <h3 data-i18n="collectingTitle">
+              Timetable not yet verified
+            </h3>
+
             <p data-i18n="collectingText">
-              We are collecting reliable bus timings for Kasumuru to Venkatachalam.
-              Please check the official APSRTC source before travelling.
+              We are collecting reliable bus timings for Kasumuru to
+              Venkatachalam. Please check the official APSRTC source
+              before travelling.
             </p>
           </div>
         </div>
       </section>
 
+      <!-- NEXT BUS SECTION -->
+      <section class="next-bus-section">
+        <div class="next-bus-heading">
+          <span class="next-bus-icon">🕒</span>
+
+          <div>
+            <p class="eyebrow dark-eyebrow">
+              UPCOMING DEPARTURE
+            </p>
+            <h2>Next Bus from Kasumuru</h2>
+          </div>
+        </div>
+
+        <div id="nextBusContent" class="next-bus-content">
+          <p>
+            Select a destination to see the next listed departure.
+          </p>
+        </div>
+
+        <p class="next-bus-disclaimer">
+          Timetable reference only. Actual bus timings may vary.
+          Please confirm with APSRTC before travelling.
+        </p>
+      </section>
+
       <section class="fare-section">
         <h3 data-i18n="fareHeading">Fare information</h3>
+
         <p data-i18n="fareNote">
           Fare details for the selected route have not yet been verified.
         </p>
@@ -130,21 +187,33 @@
 
       <div class="source-card">
         <div class="source-icon">ℹ️</div>
+
         <div>
-          <h3 data-i18n="checkBeforeTravel">Please check before travelling</h3>
+          <h3 data-i18n="checkBeforeTravel">
+            Please check before travelling
+          </h3>
+
           <p data-i18n="sourceText">
-            Timings and fares can change. Confirm the latest information with APSRTC.
-            GramRoute is an independent student project and is not an official APSRTC service.
+            Timings and fares can change. Confirm the latest information
+            with APSRTC. GramRoute is an independent student project
+            and is not an official APSRTC service.
           </p>
-          <a href="https://www.apsrtc.ap.gov.in/P_Nellore.php"
-             target="_blank" rel="noopener noreferrer"
-             data-i18n="officialLink">Visit APSRTC official website ↗</a>
+
+          <a
+            href="https://www.apsrtc.ap.gov.in/P_Nellore.php"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="officialLink"
+          >
+            Visit APSRTC official website ↗
+          </a>
         </div>
       </div>
     </section>
 
     <p class="footer-note" data-i18n="footer">
-      Made as a student project to make village transport information easier to find.
+      Made as a student project to make village transport information
+      easier to find.
     </p>
   </main>
 
