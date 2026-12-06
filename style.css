@@ -1,46 +1,74 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-:root {
-  --navy: #101d3a;
-  --blue: #2463eb;
-  --cyan: #4dd7e5;
-  --text: #17233e;
-  --muted: #6d7890;
-  --background: #f3f6fc;
-  --border: #e6ebf4;
-  --white: #ffffff;
-}
+/* =========================================
+   GRAMROUTE - MAIN STYLESHEET
+   ========================================= */
+
+/* 1. GLOBAL SETTINGS */
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #102b50;
+  --navy-light: #193f70;
+  --blue: #2563eb;
+  --blue-light: #eaf2ff;
+  --background: #f3f6fb;
+  --white: #ffffff;
+  --text: #172b45;
+  --muted: #718096;
+  --border: #e5eaf1;
+  --green: #15803d;
+  --green-light: #e9f8ef;
+  --orange: #b45309;
+  --orange-light: #fff7e8;
+  --shadow: 0 8px 30px rgba(16, 43, 80, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   background: var(--background);
   color: var(--text);
+  line-height: 1.6;
   min-height: 100vh;
 }
 
+button,
+select {
+  font: inherit;
+}
+
+/* 2. TOP NAVIGATION */
+
 .topbar {
-  max-width: 1120px;
-  margin: auto;
-  padding: 20px 24px;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 7%;
+  background: var(--white);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  position: relative;
+  z-index: 10;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--navy);
+  gap: 9px;
   text-decoration: none;
-  font-size: 23px;
+  color: var(--navy);
+  font-size: 24px;
   font-weight: 800;
+  letter-spacing: -0.7px;
 }
 
 .brand span span {
@@ -60,300 +88,320 @@ body {
   font-weight: 600;
 }
 
-.language-label select,
-.field select {
-  font: inherit;
-  border: 0;
-  outline: none;
-  background: transparent;
+.language-label select {
+  border: 1px solid var(--border);
+  background: var(--white);
   color: var(--text);
+  border-radius: 9px;
+  padding: 9px 12px;
+  outline: none;
   cursor: pointer;
 }
 
-.language-label select {
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: white;
-}
-
-main {
-  max-width: 1120px;
-  padding: 0 24px 40px;
-  margin: auto;
-}
+/* 3. MAIN HERO SECTION */
 
 .hero {
-  min-height: 245px;
-  padding: 42px;
-  border-radius: 24px;
-  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #102b50,
+    #174b83,
+    #2563a6
+  );
+
+  padding: 76px 7% 110px;
+  color: var(--white);
   position: relative;
-  color: white;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(77, 215, 229, .3), transparent 27%),
-    linear-gradient(120deg, #101d3a, #1c3e80 70%, #2463a7);
-  box-shadow: 0 15px 35px rgba(19, 43, 91, .14);
+  overflow: hidden;
 }
 
 .hero::after {
-  content: "🚌";
+  content: "";
   position: absolute;
-  right: 8%;
-  bottom: 12px;
-  font-size: 105px;
-  opacity: .17;
-  transform: rotate(-7deg);
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  right: -70px;
+  top: -110px;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.025),
+    0 0 0 70px rgba(255, 255, 255, 0.025);
 }
 
 .hero-content {
+  max-width: 850px;
+  margin: auto;
   position: relative;
   z-index: 1;
-  max-width: 620px;
+  animation: fadeUp 0.7s ease;
 }
 
 .eyebrow {
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1.7px;
-  color: var(--cyan);
-  margin-bottom: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: #b9d7ff;
 }
 
 .hero h1 {
-  font-size: clamp(30px, 5vw, 43px);
+  font-size: clamp(34px, 5vw, 54px);
   line-height: 1.15;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.7px;
+  margin-bottom: 17px;
 }
 
 .hero-description {
-  color: #d6e3ff;
-  margin-top: 14px;
-  font-size: 14px;
-  line-height: 1.7;
+  color: #dceaff;
+  font-size: 16px;
+  max-width: 550px;
+  margin-bottom: 22px;
 }
 
 .project-tag {
   display: inline-block;
-  margin-top: 18px;
-  padding: 8px 12px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 30px;
-  background: rgba(255, 255, 255, .12);
-  color: #eaf7ff;
-  font-size: 11px;
-  font-weight: 600;
+  color: #e5f0ff;
+  font-size: 12px;
 }
+
+/* 4. MAIN CONTENT CARD */
 
 .main-card {
+  width: min(1050px, 90%);
+  margin: -45px auto 35px;
   background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  margin-top: -22px;
+  border-radius: 20px;
+  padding: 35px;
   position: relative;
   z-index: 2;
-  padding: 30px;
-  box-shadow: 0 16px 40px rgba(26, 46, 88, .07);
+  box-shadow: var(--shadow);
 }
 
-.section-heading,
-.schedule-heading {
+.section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  margin-bottom: 28px;
 }
 
 .dark-eyebrow {
   color: var(--blue);
-  margin-bottom: 8px;
 }
 
 .section-heading h2,
 .schedule-heading h2 {
-  font-size: 21px;
-  letter-spacing: -.5px;
+  font-size: 23px;
+  color: var(--navy);
+  letter-spacing: -0.5px;
 }
 
 .bus-symbol {
-  font-size: 30px;
-  background: #edf3ff;
-  border-radius: 14px;
-  padding: 12px;
+  font-size: 36px;
+  background: var(--blue-light);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
 }
+
+/* 5. ROUTE SELECTOR */
 
 .route-fields {
   display: grid;
   grid-template-columns: 1fr 35px 1fr;
+  gap: 14px;
   align-items: end;
-  gap: 15px;
-  margin-top: 25px;
+  margin-bottom: 25px;
 }
 
 .field label {
   display: block;
+  font-size: 13px;
   color: var(--muted);
-  font-size: 12px;
   font-weight: 700;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 
 .select-wrap {
-  min-height: 53px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 14px;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0 13px;
   background: #fbfcff;
-}
-
-.select-wrap:focus-within {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(36, 99, 235, .1);
+  min-height: 52px;
 }
 
 .select-wrap select {
   width: 100%;
-  font-size: 14px;
-  font-weight: 700;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 0;
 }
 
 .route-arrow {
   color: var(--blue);
-  font-size: 23px;
+  font-size: 24px;
+  font-weight: 700;
   text-align: center;
-  padding-bottom: 13px;
+  padding-bottom: 10px;
 }
 
+/* 6. SELECTED ROUTE CARD */
+
 .route-result {
-  margin-top: 22px;
-  padding: 20px;
-  border-radius: 15px;
-  background: linear-gradient(110deg, #edf4ff, #f2fbff);
+  background: linear-gradient(110deg, #edf4ff, #f7faff);
+  border: 1px solid #e0ebfb;
+  border-radius: 14px;
+  padding: 21px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 15px;
+  margin-bottom: 20px;
 }
 
 .result-label {
   font-size: 10px;
-  letter-spacing: 1.3px;
   font-weight: 800;
+  letter-spacing: 1.5px;
   color: var(--blue);
-  margin-bottom: 7px;
+  margin-bottom: 6px;
 }
 
 .route-result h3 {
-  font-size: 18px;
+  font-size: 21px;
+  color: var(--navy);
+  margin-bottom: 5px;
 }
 
 .route-description {
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 13px;
   color: var(--muted);
-  margin-top: 7px;
 }
 
 .route-icon {
-  font-size: 27px;
+  font-size: 35px;
 }
+
+/* 7. INFORMATION CARDS */
 
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-  margin-top: 16px;
+  gap: 14px;
+  margin-bottom: 30px;
 }
 
 .info-card {
+  background: #fafcff;
   border: 1px solid var(--border);
   border-radius: 13px;
-  padding: 16px;
-  min-width: 0;
+  padding: 17px;
 }
 
 .info-icon {
-  font-size: 19px;
+  font-size: 21px;
+  display: block;
+  margin-bottom: 7px;
 }
 
 .info-card p {
-  font-size: 11px;
   color: var(--muted);
-  margin: 9px 0 5px;
+  font-size: 12px;
+  margin-bottom: 3px;
 }
 
 .info-card strong {
-  font-size: 13px;
-  overflow-wrap: anywhere;
+  color: var(--navy);
+  font-size: 14px;
 }
 
+/* 8. BUS TIMETABLE SECTION */
+
 .schedule-section {
-  margin-top: 30px;
-  padding-top: 25px;
   border-top: 1px solid var(--border);
+  padding-top: 27px;
+  margin-top: 10px;
+}
+
+.schedule-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .status-pill {
-  padding: 7px 10px;
-  border-radius: 20px;
-  font-size: 10px;
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .status-pill.pending {
-  color: #98620b;
-  background: #fff5df;
+  background: var(--orange-light);
+  color: var(--orange);
 }
 
 .status-pill.reference {
-  color: #3156a0;
-  background: #eaf1ff;
+  background: var(--blue-light);
+  color: var(--blue);
 }
 
 .schedule-message {
   display: flex;
+  gap: 13px;
   align-items: flex-start;
-  gap: 15px;
-  margin-top: 18px;
-  padding: 20px;
-  border: 1px solid #e8edf7;
+  padding: 19px;
+  border: 1px solid #e8edf5;
   background: #fafcff;
-  border-radius: 14px;
+  border-radius: 13px;
 }
 
 .message-icon {
-  font-size: 25px;
+  font-size: 24px;
 }
 
 .schedule-message h3 {
-  font-size: 14px;
-  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 15px;
+  margin-bottom: 5px;
 }
 
 .schedule-message p {
-  font-size: 12px;
-  line-height: 1.7;
   color: var(--muted);
+  font-size: 13px;
 }
 
 .time-groups {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-  margin-top: 18px;
+  gap: 14px;
+  margin-top: 17px;
 }
 
 .time-group {
+  background: #fafcff;
   border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 14px;
+  border-radius: 12px;
+  padding: 15px;
 }
 
 .time-group h3 {
-  font-size: 12px;
+  color: var(--navy);
+  font-size: 14px;
   margin-bottom: 12px;
 }
 
@@ -364,118 +412,314 @@ main {
 }
 
 .time-chip {
-  background: #edf3ff;
-  color: #244e9e;
-  padding: 7px 9px;
+  display: inline-block;
+  background: var(--blue-light);
+  color: var(--navy);
+  border: 1px solid #dce8fc;
   border-radius: 7px;
-  font-size: 11px;
+  padding: 6px 9px;
+  font-size: 12px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
-.fare-section {
-  margin-top: 22px;
-  padding: 18px;
-  background: #f8faff;
-  border: 1px solid var(--border);
+/* 9. NEXT BUS SECTION */
+
+.next-bus-section {
+  margin-top: 30px;
+  padding: 24px;
+  border: 1px solid #dce8fc;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #f1f6ff,
+    #ffffff
+  );
+}
+
+.next-bus-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.next-bus-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #e1edff;
   border-radius: 13px;
+  font-size: 24px;
+}
+
+.next-bus-heading .eyebrow {
+  margin-bottom: 3px;
+}
+
+.next-bus-heading h2 {
+  color: var(--navy);
+  font-size: 21px;
+}
+
+.next-bus-content {
+  padding: 19px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.next-bus-content p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.next-bus-disclaimer {
+  margin-top: 13px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Styling for JavaScript-generated next bus results */
+
+.next-bus-result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.next-bus-item {
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--blue-light);
+}
+
+.next-bus-item.next {
+  background: var(--green-light);
+}
+
+.next-bus-item p {
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.next-bus-item strong {
+  display: block;
+  font-size: 25px;
+  color: var(--navy);
+}
+
+.next-bus-item.next strong {
+  color: var(--green);
+}
+
+.next-bus-empty {
+  padding: 15px;
+  background: var(--orange-light);
+  color: var(--orange);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* 10. FARE SECTION */
+
+.fare-section {
+  margin-top: 27px;
+  padding: 20px;
+  border-radius: 13px;
+  background: #fafcff;
+  border: 1px solid var(--border);
 }
 
 .fare-section h3 {
-  font-size: 13px;
-  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 16px;
+  margin-bottom: 6px;
 }
 
 .fare-section p {
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 13px;
 }
+
+/* 11. SOURCE AND DISCLAIMER CARD */
 
 .source-card {
   display: flex;
+  align-items: flex-start;
   gap: 13px;
-  margin-top: 20px;
-  padding: 18px;
-  background: #f0f8ff;
-  border: 1px solid #dceeff;
+  background: #f4f8ff;
+  border: 1px solid #e1ebfa;
+  padding: 19px;
   border-radius: 13px;
+  margin-top: 20px;
 }
 
 .source-icon {
-  font-size: 22px;
+  font-size: 23px;
 }
 
 .source-card h3 {
-  font-size: 13px;
-  margin-bottom: 7px;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 5px;
 }
 
 .source-card p {
-  font-size: 12px;
   color: var(--muted);
-  line-height: 1.7;
+  font-size: 12px;
+  margin-bottom: 9px;
 }
 
 .source-card a {
-  display: inline-block;
   color: var(--blue);
-  font-size: 12px;
-  font-weight: 700;
   text-decoration: none;
-  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .source-card a:hover {
   text-decoration: underline;
 }
 
+/* 12. FOOTER */
+
 .footer-note {
   text-align: center;
+  padding: 5px 20px 35px;
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-  padding: 25px 10px 0;
+  font-size: 12px;
 }
 
-@media (max-width: 650px) {
-  .topbar {
-    padding: 16px;
+/* 13. ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
 
-  main {
-    padding: 0 14px 30px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
+/* 14. HOVER EFFECTS */
+
+.info-card,
+.time-group,
+.next-bus-section {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-card:hover,
+.time-group:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(16, 43, 80, 0.06);
+}
+
+/* 15. TABLET RESPONSIVENESS */
+
+@media (max-width: 768px) {
   .hero {
-    padding: 30px 23px;
-    min-height: 225px;
-  }
-
-  .hero::after {
-    right: 5%;
-    font-size: 75px;
+    padding: 60px 6% 95px;
   }
 
   .main-card {
+    width: 92%;
+    padding: 25px;
+  }
+
+  .time-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 16. MOBILE RESPONSIVENESS */
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: 12px 5%;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .language-label {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .language-label select {
+    padding: 8px 7px;
+    max-width: 105px;
+  }
+
+  .hero {
+    padding: 52px 6% 85px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .main-card {
+    width: 94%;
     padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .section-heading h2,
+  .schedule-heading h2 {
+    font-size: 19px;
   }
 
   .route-fields {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 13px;
   }
 
   .route-arrow {
     display: none;
   }
 
-  .info-grid {
-    grid-template-columns: 1fr 1fr;
+  .route-result {
+    padding: 16px;
   }
 
-  .info-card:last-child {
-    grid-column: span 2;
+  .route-result h3 {
+    font-size: 17px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .info-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .info-icon {
+    margin: 0;
+  }
+
+  .info-card p {
+    margin: 0;
+  }
+
+  .info-card strong {
+    margin-left: auto;
+    text-align: right;
   }
 
   .time-groups {
@@ -484,13 +728,40 @@ main {
 
   .schedule-heading {
     align-items: flex-start;
+    flex-direction: column;
   }
 
-  .language-label {
-    gap: 5px;
+  .next-bus-section {
+    padding: 17px;
   }
 
-  .language-label select {
-    padding: 8px 5px;
+  .next-bus-heading h2 {
+    font-size: 18px;
+  }
+
+  .next-bus-result {
+    grid-template-columns: 1fr;
+  }
+
+  .source-card {
+    padding: 15px;
+  }
+}
+
+/* 17. ACCESSIBILITY */
+
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #80b4ff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
