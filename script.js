@@ -794,4 +794,120 @@ if (document.readyState === "loading") {
   color: #334155;
   line-height: 1.9;
   overflow-wrap: anywhere;
+} 
+
+/* =========================================
+   13. GRAMROUTE JOURNEY PLANNER
+========================================= */
+
+function initialiseJourneyPlanner() {
+  const origin = document.getElementById("plannerOrigin");
+  const destination = document.getElementById("plannerDestination");
+  const findButton = document.getElementById("findJourney");
+  const swapButton = document.getElementById("swapLocations");
+  const results = document.getElementById("journeyResults");
+
+  // Check that the planner HTML exists.
+  if (!origin || !destination || !findButton || !swapButton || !results) {
+    console.error("GramRoute Planner: One or more planner HTML elements are missing.");
+    return;
+  }
+
+  const routes = {
+    "Kasumuru|Venkatachalam": {
+      status: "Timetable references — verify before travel",
+      note: "These are supplied Nellore-bound bus departure references reported to pass through Venkatachalam. Confirm the stop and latest schedule before travelling.",
+      times: kasumuruToVenkatachalamTimes
+    },
+
+    "Kasumuru|Nellore": {
+      status: "Supplied timetable references — boarding point unconfirmed",
+      note: "These are supplied Nellore-bound timetable references. The exact departure time at Kasumuru village has not been independently confirmed.",
+      times: kasumuruToNelloreTimes
+    },
+
+    "Venkatachalam|Kasumuru": {
+      status: "Estimated return times — not APSRTC-confirmed",
+      note: "These are estimated return times, not confirmed APSRTC departures.",
+      times: venkatachalamToKasumuruEstimatedTimes
+    }
+  };
+
+  function showMessage(message) {
+    results.replaceChildren();
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+
+    results.appendChild(paragraph);
+  }
+
+  function findJourney() {
+    const from = origin.value;
+    const to = destination.value;
+
+    if (from === to) {
+      showMessage("Please choose two different locations.");
+      return;
+    }
+
+    const route = routes[`${from}|${to}`];
+
+    if (!route) {
+      showMessage(
+        `No verified route information is currently available for ${from} to ${to}.`
+      );
+      return;
+    }
+
+    results.replaceChildren();
+
+    const card = document.createElement("div");
+    card.className = "journey-option";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `${from} → ${to}`;
+
+    const status = document.createElement("p");
+    status.className = "journey-status";
+    status.textContent = route.status;
+
+    const note = document.createElement("p");
+    note.textContent = route.note;
+
+    const timeHeading = document.createElement("p");
+    timeHeading.style.marginTop = "12px";
+    timeHeading.style.fontWeight = "700";
+    timeHeading.textContent = "Available timetable references:";
+
+    const timeList = document.createElement("p");
+    timeList.className = "journey-time-list";
+    timeList.textContent = route.times.join("  •  ");
+
+    card.append(heading, status, note, timeHeading, timeList);
+    results.appendChild(card);
+  }
+
+  function swapLocations() {
+    const oldOrigin = origin.value;
+
+    origin.value = destination.value;
+    destination.value = oldOrigin;
+
+    showMessage("Locations swapped. Click Find my journey to search again.");
+  }
+
+  // Connect the buttons.
+  findButton.addEventListener("click", findJourney);
+  swapButton.addEventListener("click", swapLocations);
+
+  console.log("GramRoute Planner: Buttons connected successfully.");
 }
+
+// Wait until the HTML page is ready.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiseJourneyPlanner);
+} else {
+  initialiseJourneyPlanner();
+}
+
