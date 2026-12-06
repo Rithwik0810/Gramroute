@@ -1,0 +1,20 @@
+
+{
+  "name": "GramRoute - Village Transport Guide",
+  "short_name": "GramRoute",
+  "description": "Village bus timetable and journey information for Kasumuru and nearby towns.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#102b50",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
