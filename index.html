@@ -1,91 +1,152 @@
-
-
-   
-            <
-
-        
-        <strong>₹6</strong>
-      </div>
-
-      <div class="fare-card">
-        <span>📍</span>
-        <small id="distanceLabel">Listed distance</small>
-        <strong>25 km</strong>
-      </div>
-    </section>
-
-    <section class="schedule-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow" id="timetableLabel">BUS INFORMATION</span>
-          <h2 id="scheduleTitle">Daily bus timings</h2>
-        </div>
-        <span class="count" id="totalCount">27 buses</span>
-      </div>
-
-      <input
-        type="search"
-        id="search"
-        placeholder="Search a time, e.g. 08:00"
-        aria-label="Search bus timings"
-      >
-
-      <div class="time-heading" id="morningTitle">🌅 Morning</div>
-      <div class="time-grid" id="morningList"></div>
-
-      <div class="time-heading" id="afternoonTitle">☀️ Afternoon</div>
-      <div class="time-grid" id="afternoonList"></div>
-
-      <div class="time-heading" id="eveningTitle">🌙 Evening</div>
-      <div class="time-grid" id="eveningList"></div>
-
-      <p id="emptyMessage" class="empty-message" hidden>
-        No matching bus timings found.
-      </p>
-    </section>
-
-    <section class="verification-card">
-      <div class="verification-icon">ℹ️</div>
-      <div>
-        <h3 id="verificationTitle">Timetable verification</h3>
-        <span class="status" id="verificationStatus">
-          Awaiting fresh verification
-        </span>
-        <p id="verificationText">
-          These timings were entered from the APSRTC timetable
-          information supplied for this project. They have not
-          yet been freshly checked against the current schedule.
-          Actual services may change.
-        </p>
-        <p class="last-checked">
-          <span id="checkedLabel">Last checked:</span>
-          <strong id="checkedDate">Not yet verified</strong>
-        </p>
-      </div>
-    </section>
-
-    <a
-      class="official-button"
-      href="https://www.apsrtc.ap.gov.in/P_Nellore.php"
-      target="_blank"
-      rel="noopener noreferrer"
-      id="officialLink"
-    >
-      Check official APSRTC timetable ↗
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GramRoute - A student-built village bus information guide for Kasumuru.">
+  <title>GramRoute | Kasumuru Bus Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">🚌</span>
+      <span>Gram<span>Route</span></span>
     </a>
 
-    <p class="disclaimer" id="disclaimer">
-      GramRoute is an independent student project and is not
-      affiliated with APSRTC. This page does not provide live
-      bus tracking or guarantee bus availability.
+    <label class="language-label" for="languageSelect">
+      <span data-i18n="language">Language</span>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="eyebrow">YOUR VILLAGE TRANSPORT GUIDE</p>
+        <h1 data-i18n="heroTitle">Know your route.<br>Plan your journey.</h1>
+        <p class="hero-description" data-i18n="heroDescription">
+          Simple bus information for people travelling from Kasumuru.
+        </p>
+        <span class="project-tag" data-i18n="projectTag">Student community project</span>
+      </div>
+    </section>
+
+    <section class="main-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow" data-i18n="planJourney">PLAN YOUR JOURNEY</p>
+          <h2 data-i18n="routeHeading">Find your bus route</h2>
+        </div>
+        <span class="bus-symbol">🚌</span>
+      </div>
+
+      <div class="route-fields">
+        <div class="field">
+          <label for="origin" data-i18n="from">From</label>
+          <div class="select-wrap">
+            <span>📍</span>
+            <select id="origin">
+              <option value="Kasumuru">Kasumuru</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="route-arrow" aria-hidden="true">→</div>
+
+        <div class="field">
+          <label for="destination" data-i18n="to">To</label>
+          <div class="select-wrap">
+            <span>📍</span>
+            <select id="destination">
+              <option value="Venkatachalam">Venkatachalam</option>
+              <option value="Nellore">Nellore</option>
+              <option value="Kavali">Kavali</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-result">
+        <div>
+          <p class="result-label" data-i18n="selectedRoute">SELECTED ROUTE</p>
+          <h3 id="routeTitle">Kasumuru → Venkatachalam</h3>
+          <p id="routeDescription" class="route-description">
+            Timetable information is being collected for this route.
+          </p>
+        </div>
+        <span class="route-icon">🛣️</span>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="info-icon">🚌</span>
+          <p data-i18n="service">Service</p>
+          <strong id="serviceValue">APSRTC</strong>
+        </article>
+        <article class="info-card">
+          <span class="info-icon">🕒</span>
+          <p data-i18n="timetable">Timetable</p>
+          <strong id="timetableValue">Not verified</strong>
+        </article>
+        <article class="info-card">
+          <span class="info-icon">📍</span>
+          <p data-i18n="destination">Destination</p>
+          <strong id="destinationValue">Venkatachalam</strong>
+        </article>
+      </div>
+
+      <section class="schedule-section" aria-live="polite">
+        <div class="schedule-heading">
+          <div>
+            <p class="eyebrow dark-eyebrow" data-i18n="busInformation">BUS INFORMATION</p>
+            <h2 id="scheduleTitle">Venkatachalam route</h2>
+          </div>
+          <span class="status-pill pending" id="statusPill">Not verified</span>
+        </div>
+
+        <div id="scheduleContent" class="schedule-message">
+          <span class="message-icon">📝</span>
+          <div>
+            <h3 data-i18n="collectingTitle">Timetable not yet verified</h3>
+            <p data-i18n="collectingText">
+              We are collecting reliable bus timings for Kasumuru to Venkatachalam.
+              Please check the official APSRTC source before travelling.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="fare-section">
+        <h3 data-i18n="fareHeading">Fare information</h3>
+        <p data-i18n="fareNote">
+          Fare details for the selected route have not yet been verified.
+        </p>
+      </section>
+
+      <div class="source-card">
+        <div class="source-icon">ℹ️</div>
+        <div>
+          <h3 data-i18n="checkBeforeTravel">Please check before travelling</h3>
+          <p data-i18n="sourceText">
+            Timings and fares can change. Confirm the latest information with APSRTC.
+            GramRoute is an independent student project and is not an official APSRTC service.
+          </p>
+          <a href="https://www.apsrtc.ap.gov.in/P_Nellore.php"
+             target="_blank" rel="noopener noreferrer"
+             data-i18n="officialLink">Visit APSRTC official website ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note" data-i18n="footer">
+      Made as a student project to make village transport information easier to find.
     </p>
   </main>
-
-  <footer>
-    <strong>GramRoute 🚌</strong>
-    <p id="footerText">Connecting villages through technology.</p>
-    <span>Made for Kasumuru, Andhra Pradesh</span>
-  </footer>
 
   <script src="script.js"></script>
 </body>
