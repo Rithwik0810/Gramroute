@@ -177,6 +177,57 @@
         </p>
       </section>
 
+     
+      <!-- GRAMROUTE JOURNEY PLANNER -->
+      <section class="journey-planner" id="journeyPlanner">
+        <div class="planner-heading">
+          <p class="eyebrow dark-eyebrow">SMART JOURNEY PLANNER</p>
+          <h2>Plan your complete journey</h2>
+          <p>Explore available transport connections between supported locations.</p>
+        </div>
+
+        <div class="planner-fields">
+          <div class="field">
+            <label for="plannerOrigin">Starting point</label>
+            <select id="plannerOrigin">
+              <option value="Kasumuru">Kasumuru</option>
+              <option value="Venkatachalam">Venkatachalam</option>
+              <option value="Nellore">Nellore</option>
+              <option value="Kavali">Kavali</option>
+            </select>
+          </div>
+
+          <button type="button" id="swapLocations" class="swap-button"
+            aria-label="Swap starting point and destination">
+            ⇅
+          </button>
+
+          <div class="field">
+            <label for="plannerDestination">Destination</label>
+            <select id="plannerDestination">
+              <option value="Venkatachalam">Venkatachalam</option>
+              <option value="Kasumuru">Kasumuru</option>
+              <option value="Nellore">Nellore</option>
+              <option value="Kavali">Kavali</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="findJourney" class="find-journey-button">
+          Find my journey →
+        </button>
+
+        <div id="journeyResults" class="journey-results" aria-live="polite">
+          <p>Select your locations and find an available journey.</p>
+        </div>
+
+        <p class="planner-disclaimer">
+          Journey suggestions use available project data. Timetable references
+          are not live tracking or a guarantee of service. Confirm with APSRTC.
+        </p>
+      </section>
+      <!-- END JOURNEY PLANNER -->
+
       <section class="fare-section">
         <h3 data-i18n="fareHeading">Fare information</h3>
 
