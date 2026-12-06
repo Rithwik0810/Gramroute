@@ -889,3 +889,4 @@ if (document.readyState === "loading") {
 } else {
   initialiseJourneyPlanner();
 }
+
