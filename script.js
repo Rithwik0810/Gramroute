@@ -286,13 +286,8 @@ function updateRoute() {
   status.className = "status-pill pending";
 
   if (destination === "Nellore") {
-    renderUnverifiedMessage("nelloreText");
-  } else if (destination === "Venkatachalam") {
-    renderUnverifiedMessage("venkatachalamText");
-  } else {
-    renderUnverifiedMessage("kavaliText");
-  }
-}
+  renderReverseDirectionTimes();
+} else if (destination === "Venkatachalam") {
 
 function updateLanguage() {
   currentLanguage = languageSelect.value;
